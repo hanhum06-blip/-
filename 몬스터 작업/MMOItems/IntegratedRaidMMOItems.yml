@@ -1,0 +1,74 @@
+# ==============================================================================
+# (선택 연동) MMOItems 연동용 장비/재료 템플릿
+# 경로: plugins/MMOItems/item/staff.yml, sword.yml, accessory.yml 등에 병합 가능
+# MythicMobs DropTables에서 연동 시 예시:
+#   - mmoitems{type=STAFF;id=SYLVANIS_THORN_STAFF} 1 0.18
+# ==============================================================================
+
+SYLVANIS_THORN_STAFF:
+  base:
+    material: STICK
+    name: '&2[T1] &a실바니스의 가시 지팡이'
+    attack-damage: 14.0
+    attack-speed: 1.4
+    magic-damage: 22.0
+    critical-strike-chance: 10.0
+    max-mana: 30.0
+    lore:
+      - '&7타락한 세계수의 정령에게서 얻은 자연 마력 지팡이.'
+      - '&a힐링/서포트 스킬 효율과 마법 피해를 함께 강화합니다.'
+
+CHARYBDIS_FANG_DAGGER:
+  base:
+    material: PRISMARINE_CRYSTALS
+    name: '&3[T2] &b레비아탄의 송곳니 단검'
+    attack-damage: 17.5
+    attack-speed: 2.2
+    critical-strike-chance: 18.0
+    movement-speed: 0.04
+    lore:
+      - '&7심해 레비아탄의 송곳니를 깎아 만든 초고속 단검.'
+
+CHRONOS_HAND_GREATSWORD:
+  base:
+    material: GOLDEN_SWORD
+    name: '&6[T3] &e크로노스의 시계바늘 대검'
+    attack-damage: 25.0
+    attack-speed: 1.1
+    armor: 5.0
+    skill-cooldown-reduction: 12.0
+    lore:
+      - '&7시간의 태엽이 회전하며 스킬 재사용 대기시간을 단축합니다.'
+
+MALAKAR_SOUL_SCYTHE:
+  base:
+    material: NETHERITE_HOE
+    name: '&5[T4] &d말라카르의 영혼 수확 낫'
+    attack-damage: 29.0
+    attack-speed: 1.5
+    lifesteal: 8.0
+    critical-strike-power: 25.0
+    lore:
+      - '&7죽음의 왕의 권능으로 적의 생명력을 흡수합니다.'
+
+ASTRARION_DRAGONSLAYER_SWORD:
+  base:
+    material: NETHERITE_SWORD
+    name: '&b[T5] &f아스트라리온 성운 대검'
+    attack-damage: 36.0
+    attack-speed: 1.6
+    critical-strike-chance: 20.0
+    max-health: 10.0
+    lore:
+      - '&7별빛과 잿빛 화염이 깃든 고룡의 일격.'
+
+ETHERIA_TRANSCENDENT_SEAL:
+  base:
+    material: END_CRYSTAL
+    name: '&d[T6 신화] &e에테리아의 초월 인장'
+    max-health: 20.0
+    attack-damage: 8.0
+    skill-damage: 15.0
+    mana-regeneration: 4.0
+    lore:
+      - '&7공허와 생명의 조화를 증명하는 최종 엔드게임 장신구.'

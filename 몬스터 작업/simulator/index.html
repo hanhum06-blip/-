@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RPG + 힐링 통합 레이드 보스 6종 3D 시뮬레이터</title>
+  <style>
+    :root {
+      --background: #0b0f19;
+      --card: #131a2a;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --border: #2a3650;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #6366f1;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px;
+      background: var(--background); color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      font-size: 14px; line-height: 1.5;
+    }
+    button { font: inherit; color: inherit; background: transparent; border: none; }
+    code { background: var(--secondary); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    .max-w-7xl { max-width: 1280px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-1 > * + * { margin-top: 4px; }
+    .p-4 { padding: 16px; } .p-3 { padding: 12px; } .p-2\.5 { padding: 10px; } .p-2 { padding: 8px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .pb-1 { padding-bottom: 4px; } .pt-2 { padding-top: 8px; } .pr-1 { padding-right: 4px; }
+    .mt-1 { margin-top: 4px; } .mb-1 { margin-bottom: 4px; } .mb-1\.5 { margin-bottom: 6px; }
+    .rounded-xl { border-radius: 12px; } .rounded-lg { border-radius: 8px; }
+    .rounded { border-radius: 6px; } .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-transparent { border-color: transparent; }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-lg { font-size: 1.125rem; } .text-sm { font-size: 0.875rem; } .text-xs { font-size: 0.75rem; }
+    .font-bold { font-weight: 700; } .font-semibold { font-weight: 600; } .font-medium { font-weight: 500; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .flex { display: flex; } .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; } .justify-between { justify-content: space-between; }
+    .gap-4 { gap: 16px; } .gap-3 { gap: 12px; } .gap-2 { gap: 8px; } .gap-1\.5 { gap: 6px; }
+    .grid { display: grid; } .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .w-full { width: 100%; } .h-full { height: 100%; } .h-auto { height: auto; } .h-3\.5 { height: 14px; }
+    .min-w-0 { min-width: 0; } .block { display: block; } .relative { position: relative; } .absolute { position: absolute; }
+    .bottom-1\.5 { bottom: 6px; } .left-2 { left: 8px; } .right-2 { right: 8px; }
+    .overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; } .overflow-y-auto { overflow-y: auto; }
+    .max-h-44 { max-height: 176px; } .whitespace-nowrap { white-space: nowrap; } .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cursor-pointer { cursor: pointer; } .cursor-grab { cursor: grab; } .select-none { user-select: none; } .pointer-events-none { pointer-events: none; }
+    .transition { transition: all 0.15s ease; }
+    button:hover { filter: brightness(1.1); }
+    @media (min-width: 640px) {
+      body { padding: 20px; }
+      .sm\:p-5 { padding: 20px; } .sm\:p-4 { padding: 16px; }
+      .sm\:text-xl { font-size: 1.25rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:items-center { align-items: center; }
+      .lg\:justify-between { justify-content: space-between; }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-6 { grid-column: span 6 / span 6; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-5 m-0">
+  <div class="max-w-7xl mx-auto space-y-4">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">MythicMobs + ModelEngine R4 · 3D Live</span>
+          <h1 class="text-lg sm:text-xl font-bold">RPG + 힐링 통합 레이드 보스 3D 시뮬레이터</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          실제 <code>.bbmodel</code> 3D 큐브·뼈대 계층과 키프레임 애니메이션을 3D 뷰포트 및 레이드 아레나에 실시간 렌더링합니다.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnAuto" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          ▶ 자동 레이드 시작
+        </button>
+        <button id="btnDps" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer">
+          ⚔️ 파티 일제 공격
+        </button>
+        <button id="btnReset" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--secondary)] transition cursor-pointer">
+          ↺ 초기화
+        </button>
+      </div>
+    </header>
+
+    <!-- Boss Selector Tabs -->
+    <nav id="bossTabs" class="flex gap-2 overflow-x-auto pb-1 whitespace-nowrap"></nav>
+
+    <!-- BossBar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="bossBadge" class="px-2 py-0.5 rounded font-mono font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">T1</span>
+          <span id="bossTitle" class="font-bold text-sm truncate">실바니스</span>
+          <span id="phaseBadge" class="px-2 py-0.5 rounded text-xs font-semibold border border-[var(--border)]">Phase 1</span>
+        </div>
+        <div class="flex items-center gap-3 font-mono tabular-nums text-xs">
+          <span id="hpText">4,500 / 4,500</span>
+          <span id="timerText" class="text-[var(--muted-foreground)]">00.0s</span>
+        </div>
+      </div>
+      <div class="w-full h-3.5 rounded-full bg-[var(--secondary)] overflow-hidden border border-[var(--border)]">
+        <div id="hpBar" class="h-full transition-all duration-150" style="width:100%; background: var(--success);"></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+        <span id="bossMeta"></span>
+        <span id="bossMoveDesc"></span>
+      </div>
+    </section>
+
+    <!-- Main Grid: Arena + 3D ModelEngine Viewport & Combat Log -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Arena Canvas (7 cols) -->
+      <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">레이드 아레나 (3D 보스 실시간 적용)</h2>
+          <div class="flex flex-wrap gap-1.5">
+            <button id="btnAtk" class="px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">기본기</button>
+            <button id="btnSk1" class="px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">스킬 1</button>
+            <button id="btnSk2" class="px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">스킬 2</button>
+            <button id="btnPhase" class="px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">페이즈 전환</button>
+            <button id="btnKill" class="px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">토벌/드랍</button>
+          </div>
+        </div>
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)]">
+          <canvas id="arenaCanvas" width="680" height="410" class="w-full h-auto block"></canvas>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)]">
+          <span>🧊 보스 3D 모델 (방향·스킬·페이즈 연동)</span>
+          <span>● 탱커(황색) / 딜러(청색)</span>
+          <span>✚ 힐러(녹색)</span>
+          <span>◎ 적색: 위험 전조 · 녹색: 정화/치유</span>
+        </div>
+      </section>
+
+      <!-- 3D ModelEngine Preview + Combat Log (5 cols) -->
+      <section class="lg:col-span-5 flex flex-col gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">ModelEngine 3D 모델 뷰어</h2>
+              <p id="modelIdText" class="text-xs font-mono text-[var(--muted-foreground)]">mid=sylvanis_spirit.bbmodel</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnTurntable" class="px-2 py-0.5 rounded text-xs border border-[var(--border)] bg-[var(--secondary)] cursor-pointer" title="자동 턴테이블">🔄 턴테이블</button>
+              <button id="btnCamReset" class="px-2 py-0.5 rounded text-xs border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">정면</button>
+              <span id="animStateBadge" class="px-2 py-0.5 rounded font-mono text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">state: idle</span>
+            </div>
+          </div>
+          <div class="relative w-full overflow-hidden rounded-lg border border-[var(--border)] select-none">
+            <canvas id="modelCanvas" width="440" height="250" class="w-full h-auto block cursor-grab active:cursor-grabbing touch-none"></canvas>
+            <div class="absolute bottom-1.5 left-2 right-2 flex items-center justify-between pointer-events-none text-xs text-[var(--muted-foreground)]">
+              <span>드래그: 3D 회전</span>
+              <span id="cubeStatsText" class="font-mono"></span>
+            </div>
+          </div>
+          <div id="animButtons" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Combat Log -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2 flex-1 flex flex-col">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">실시간 MythicMobs 실행 로그</h2>
+            <button id="btnClearLog" class="text-xs text-[var(--muted-foreground)] hover:underline cursor-pointer">지우기</button>
+          </div>
+          <div id="combatLog" class="font-mono text-xs space-y-1 max-h-44 overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Grid: Skills Reference + Drop Simulator -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <section class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <h2 class="text-sm font-bold">스킬 & 힐링/RPG 기믹 구성</h2>
+        <div id="skillCards" class="space-y-2"></div>
+      </section>
+
+      <section class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">드랍 테이블 시뮬레이터 (RPG + 힐링 보상)</h2>
+            <p id="dropTableId" class="text-xs font-mono text-[var(--muted-foreground)]"></p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="btnRoll1" class="px-2.5 py-1 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">1회 처치 드랍</button>
+            <button id="btnRoll10" class="px-2.5 py-1 rounded text-xs font-semibold border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">10회 시뮬</button>
+          </div>
+        </div>
+        <div id="dropProbList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs"></div>
+        <div class="border-t border-[var(--border)] pt-2">
+          <div class="text-xs font-semibold mb-1.5">시뮬레이션 획득 결과</div>
+          <div id="dropResult" class="text-xs space-y-1 font-mono"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+<script>
+// Exact 3D geometry & keyframe tracks compiled from ModelEngine/blueprints/*.bbmodel
+const BB_MODELS = {"sylvanis_spirit": {"id": "sylvanis_spirit", "tree": {"name": "root", "origin": [0, 0, 0], "rotation": [0, 0, 0], "cubes": [], "children": [{"name": "body", "origin": [0, 26, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-7, 22, -5], "to": [7, 43, 5], "origin": [0, 26, 0], "rot": [0, 0, 0], "color": "rgb(56,38,32)"}, {"from": [-6, 34, -5.6], "to": [6, 42, 5.6], "origin": [0, 26, 0], "rot": [0, 0, 0], "color": "rgb(36,156,98)"}, {"from": [-3.5, 27, -6], "to": [3.5, 34, -3], "origin": [0, 26, 0], "rot": [0, 0, 0], "color": "rgb(78,240,178)"}, {"from": [-11, 37, -5], "to": [-6, 44, 5], "origin": [0, 26, 0], "rot": [0, 0, 12], "color": "rgb(88,60,46)"}, {"from": [6, 37, -5], "to": [11, 44, 5], "origin": [0, 26, 0], "rot": [0, 0, -12], "color": "rgb(88,60,46)"}, {"from": [-6, 5, -5.5], "to": [6, 23, -2], "origin": [0, 26, 0], "rot": [-6, 0, 0], "color": "rgb(88,60,46)"}, {"from": [-8.5, 4, -4], "to": [-2, 22, 4], "origin": [0, 26, 0], "rot": [0, 0, 8], "color": "rgb(56,38,32)"}, {"from": [2, 4, -4], "to": [8.5, 22, 4], "origin": [0, 26, 0], "rot": [0, 0, -8], "color": "rgb(56,38,32)"}, {"from": [-8, 12, 5], "to": [8, 41, 8], "origin": [0, 26, 0], "rot": [10, 0, 0], "color": "rgb(36,156,98)"}], "children": [{"name": "head", "origin": [0, 43, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-5, 43, -5.5], "to": [5, 53, 5], "origin": [0, 43, 0], "rot": [0, 0, 0], "color": "rgb(225,206,162)"}, {"from": [-3.8, 47, -6], "to": [-1.4, 49, -5.2], "origin": [0, 43, 0], "rot": [0, 0, 0], "color": "rgb(78,240,178)"}, {"from": [1.4, 47, -6], "to": [3.8, 49, -5.2], "origin": [0, 43, 0], "rot": [0, 0, 0], "color": "rgb(206,98,250)"}, {"from": [-11, 52, -1], "to": [-4, 62, 2], "origin": [0, 43, 0], "rot": [0, 0, -22], "color": "rgb(132,58,178)"}, {"from": [-16, 59, -1], "to": [-10, 68, 1.5], "origin": [0, 43, 0], "rot": [0, 0, -8], "color": "rgb(206,98,250)"}, {"from": [4, 52, -1], "to": [11, 62, 2], "origin": [0, 43, 0], "rot": [0, 0, 22], "color": "rgb(36,156,98)"}, {"from": [10, 59, -1], "to": [16, 68, 1.5], "origin": [0, 43, 0], "rot": [0, 0, 8], "color": "rgb(78,240,178)"}], "children": []}, {"name": "arm_left", "origin": [-9, 39, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-13, 18, -3], "to": [-7.5, 40, 3], "origin": [-9, 39, 0], "rot": [0, 0, 0], "color": "rgb(32,25,42)"}, {"from": [-13.5, 13, -3.5], "to": [-11, 18, 0], "origin": [-9, 39, 0], "rot": [0, 0, 0], "color": "rgb(206,98,250)"}, {"from": [-15, 16, -4], "to": [-7, 22, 4], "origin": [-9, 39, 0], "rot": [0, 0, 0], "color": "rgb(132,58,178)"}], "children": []}, {"name": "arm_right", "origin": [9, 39, 0], "rotation": [0, 0, 0], "cubes": [{"from": [7.5, 18, -3], "to": [13, 40, 3], "origin": [9, 39, 0], "rot": [0, 0, 0], "color": "rgb(56,38,32)"}, {"from": [9.5, 6, -12], "to": [12, 48, -9.5], "origin": [9, 39, 0], "rot": [0, 0, 0], "color": "rgb(88,60,46)"}, {"from": [9, 47, -15], "to": [12.5, 52, -8], "origin": [9, 39, 0], "rot": [0, 0, 0], "color": "rgb(36,156,98)"}, {"from": [8, 45, -17], "to": [13.5, 50.5, -11.5], "origin": [9, 39, 0], "rot": [0, 0, 0], "color": "rgb(78,240,178)"}], "children": []}]}]}, "anims": {"idle": {"loop": "loop", "len": 2.0, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 1.0, "v": [0.0, 3.2, 0.0]}, {"ch": "position", "t": 2.0, "v": [0.0, 0.0, 0.0]}], "head": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [5.0, 0.0, 3.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, 0.0, 0.0]}], "arm_left": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, -6.0]}, {"ch": "rotation", "t": 1.0, "v": [10.0, 0.0, -12.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, 0.0, -6.0]}], "arm_right": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 4.0]}, {"ch": "rotation", "t": 1.0, "v": [-8.0, 0.0, 8.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, 0.0, 4.0]}]}}, "walk": {"loop": "loop", "len": 0.8, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 0.4, "v": [0.0, 2.5, 0.0]}, {"ch": "position", "t": 0.8, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.0, "v": [10.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.8, "v": [10.0, 0.0, 0.0]}], "arm_left": [{"ch": "rotation", "t": 0.0, "v": [-24.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.4, "v": [24.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.8, "v": [-24.0, 0.0, 0.0]}], "arm_right": [{"ch": "rotation", "t": 0.0, "v": [24.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.4, "v": [-24.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.8, "v": [24.0, 0.0, 0.0]}]}}, "attack_1": {"loop": "once", "len": 0.6, "tracks": {"body": [{"ch": "rotation", "t": 0.0, "v": [0.0, -28.0, 0.0]}, {"ch": "rotation", "t": 0.25, "v": [18.0, 36.0, 0.0]}, {"ch": "rotation", "t": 0.6, "v": [0.0, 0.0, 0.0]}], "arm_right": [{"ch": "rotation", "t": 0.0, "v": [-85.0, 0.0, 20.0]}, {"ch": "rotation", "t": 0.25, "v": [55.0, -20.0, -10.0]}, {"ch": "rotation", "t": 0.6, "v": [0.0, 0.0, 0.0]}]}}, "skill_1": {"loop": "once", "len": 1.4, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 0.6, "v": [0.0, 9.0, 0.0]}, {"ch": "position", "t": 1.4, "v": [0.0, 0.0, 0.0]}], "arm_left": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.5, "v": [-115.0, 0.0, -45.0]}, {"ch": "rotation", "t": 1.4, "v": [0.0, 0.0, 0.0]}], "arm_right": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.5, "v": [-115.0, 0.0, 45.0]}, {"ch": "rotation", "t": 1.4, "v": [0.0, 0.0, 0.0]}]}}, "skill_2": {"loop": "once", "len": 1.0, "tracks": {"arm_right": [{"ch": "rotation", "t": 0.0, "v": [-125.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.35, "v": [40.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [0.0, 0.0, 0.0]}], "head": [{"ch": "rotation", "t": 0.0, "v": [-15.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.35, "v": [22.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [0.0, 0.0, 0.0]}]}}, "phase_shift": {"loop": "once", "len": 1.8, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 0.8, "v": [0.0, 14.0, 0.0]}, {"ch": "position", "t": 1.8, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.2, "v": [0.0, 360.0, 0.0]}, {"ch": "rotation", "t": 1.8, "v": [0.0, 360.0, 0.0]}]}}, "death": {"loop": "hold", "len": 1.5, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 1.2, "v": [0.0, -18.0, 0.0]}, {"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.2, "v": [75.0, 0.0, 14.0]}]}}}}, "charybdis_leviathan": {"id": "charybdis_leviathan", "tree": {"name": "root", "origin": [0, 0, 0], "rotation": [0, 0, 0], "cubes": [], "children": [{"name": "head", "origin": [0, 18, -16], "rotation": [0, 0, 0], "cubes": [{"from": [-8, 16, -34], "to": [8, 26, -14], "origin": [0, 18, -16], "rot": [0, 0, 0], "color": "rgb(16,36,62)"}, {"from": [-5, 18, -40], "to": [5, 24, -34], "origin": [0, 18, -16], "rot": [0, 0, 0], "color": "rgb(24,68,102)"}, {"from": [-8.5, 21, -28], "to": [-7.5, 24, -24], "origin": [0, 18, -16], "rot": [0, 0, 0], "color": "rgb(228,56,94)"}, {"from": [7.5, 21, -28], "to": [8.5, 24, -24], "origin": [0, 18, -16], "rot": [0, 0, 0], "color": "rgb(228,56,94)"}, {"from": [-1, 26, -28], "to": [1, 38, -12], "origin": [0, 18, -16], "rot": [0, 0, 0], "color": "rgb(44,198,218)"}, {"from": [-15, 17, -22], "to": [-8, 21, -12], "origin": [0, 18, -16], "rot": [0, -20, 0], "color": "rgb(44,198,218)"}, {"from": [8, 17, -22], "to": [15, 21, -12], "origin": [0, 18, -16], "rot": [0, 20, 0], "color": "rgb(44,198,218)"}, {"from": [-7, 12, -33], "to": [-5, 16, -30], "origin": [0, 18, -16], "rot": [0, 0, 0], "color": "rgb(225,242,250)"}, {"from": [5, 12, -33], "to": [7, 16, -30], "origin": [0, 18, -16], "rot": [0, 0, 0], "color": "rgb(225,242,250)"}], "children": [{"name": "jaw_lower", "origin": [0, 15, -16], "rotation": [0, 0, 0], "cubes": [{"from": [-7, 10, -33], "to": [7, 15, -15], "origin": [0, 15, -16], "rot": [0, 0, 0], "color": "rgb(24,68,102)"}, {"from": [-6, 15, -31], "to": [-4.5, 18, -29], "origin": [0, 15, -16], "rot": [0, 0, 0], "color": "rgb(225,242,250)"}, {"from": [4.5, 15, -31], "to": [6, 18, -29], "origin": [0, 15, -16], "rot": [0, 0, 0], "color": "rgb(225,242,250)"}], "children": []}]}, {"name": "seg_1", "origin": [0, 16, -8], "rotation": [0, 0, 0], "cubes": [{"from": [-9, 8, -14], "to": [9, 25, 4], "origin": [0, 16, -8], "rot": [0, 0, 0], "color": "rgb(24,68,102)"}, {"from": [-7, 7, -12], "to": [7, 9, 2], "origin": [0, 16, -8], "rot": [0, 0, 0], "color": "rgb(44,198,218)"}, {"from": [-1, 25, -12], "to": [1, 34, 2], "origin": [0, 16, -8], "rot": [0, 0, 0], "color": "rgb(228,56,94)"}, {"from": [-22, 14, -10], "to": [-9, 16, 2], "origin": [0, 16, -8], "rot": [0, 0, -15], "color": "rgb(44,198,218)"}, {"from": [9, 14, -10], "to": [22, 16, 2], "origin": [0, 16, -8], "rot": [0, 0, 15], "color": "rgb(44,198,218)"}], "children": [{"name": "seg_2", "origin": [0, 15, 4], "rotation": [0, 0, 0], "cubes": [{"from": [-7.5, 9, 4], "to": [7.5, 23, 22], "origin": [0, 15, 4], "rot": [0, 0, 0], "color": "rgb(16,36,62)"}, {"from": [-1, 23, 6], "to": [1, 32, 20], "origin": [0, 15, 4], "rot": [0, 0, 0], "color": "rgb(228,56,94)"}], "children": [{"name": "tail", "origin": [0, 14, 22], "rotation": [0, 0, 0], "cubes": [{"from": [-5, 10, 22], "to": [5, 20, 42], "origin": [0, 14, 22], "rot": [0, 0, 0], "color": "rgb(24,68,102)"}, {"from": [-14, 13, 38], "to": [14, 15, 58], "origin": [0, 14, 22], "rot": [0, 0, 0], "color": "rgb(44,198,218)"}], "children": []}]}]}]}, "anims": {"idle": {"loop": "loop", "len": 2.0, "tracks": {"head": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 1.0, "v": [0.0, 3.5, 0.0]}, {"ch": "position", "t": 2.0, "v": [0.0, 0.0, 0.0]}], "seg_1": [{"ch": "rotation", "t": 0.0, "v": [0.0, -10.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [0.0, 10.0, 0.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, -10.0, 0.0]}], "seg_2": [{"ch": "rotation", "t": 0.0, "v": [0.0, 14.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [0.0, -14.0, 0.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, 14.0, 0.0]}], "tail": [{"ch": "rotation", "t": 0.0, "v": [0.0, -22.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [0.0, 22.0, 0.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, -22.0, 0.0]}]}}, "walk": {"loop": "loop", "len": 0.8, "tracks": {"seg_1": [{"ch": "rotation", "t": 0.0, "v": [0.0, -22.0, 0.0]}, {"ch": "rotation", "t": 0.4, "v": [0.0, 22.0, 0.0]}, {"ch": "rotation", "t": 0.8, "v": [0.0, -22.0, 0.0]}], "seg_2": [{"ch": "rotation", "t": 0.0, "v": [0.0, 28.0, 0.0]}, {"ch": "rotation", "t": 0.4, "v": [0.0, -28.0, 0.0]}, {"ch": "rotation", "t": 0.8, "v": [0.0, 28.0, 0.0]}], "tail": [{"ch": "rotation", "t": 0.0, "v": [0.0, -36.0, 0.0]}, {"ch": "rotation", "t": 0.4, "v": [0.0, 36.0, 0.0]}, {"ch": "rotation", "t": 0.8, "v": [0.0, -36.0, 0.0]}]}}, "attack_1": {"loop": "once", "len": 0.6, "tracks": {"jaw_lower": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.2, "v": [46.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.5, "v": [0.0, 0.0, 0.0]}], "head": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 6.0]}, {"ch": "position", "t": 0.25, "v": [0.0, 0.0, -14.0]}, {"ch": "position", "t": 0.55, "v": [0.0, 0.0, 0.0]}]}}, "skill_1": {"loop": "once", "len": 1.4, "tracks": {"seg_1": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.7, "v": [0.0, 360.0, 0.0]}, {"ch": "rotation", "t": 1.4, "v": [0.0, 720.0, 0.0]}], "head": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 0.7, "v": [0.0, 18.0, 0.0]}, {"ch": "position", "t": 1.4, "v": [0.0, 0.0, 0.0]}]}}, "skill_2": {"loop": "once", "len": 1.6, "tracks": {"head": [{"ch": "rotation", "t": 0.0, "v": [-22.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.6, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.6, "v": [0.0, 0.0, 0.0]}], "jaw_lower": [{"ch": "rotation", "t": 0.0, "v": [48.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.4, "v": [48.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.6, "v": [0.0, 0.0, 0.0]}]}}, "phase_shift": {"loop": "once", "len": 1.5, "tracks": {"head": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.5, "v": [-45.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.5, "v": [0.0, 0.0, 0.0]}], "jaw_lower": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.5, "v": [55.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.5, "v": [0.0, 0.0, 0.0]}]}}, "death": {"loop": "hold", "len": 1.5, "tracks": {"head": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 1.3, "v": [0.0, -12.0, 0.0]}, {"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.3, "v": [15.0, 0.0, 78.0]}], "seg_1": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.3, "v": [0.0, 0.0, 68.0]}]}}}}, "chronos_titan": {"id": "chronos_titan", "tree": {"name": "root", "origin": [0, 0, 0], "rotation": [0, 0, 0], "cubes": [], "children": [{"name": "pelvis", "origin": [0, 28, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-9, 26, -6], "to": [9, 34, 6], "origin": [0, 28, 0], "rot": [0, 0, 0], "color": "rgb(54,60,74)"}], "children": [{"name": "leg_l", "origin": [-7, 26, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-12, 0, -6], "to": [-3, 27, 6], "origin": [-7, 26, 0], "rot": [0, 0, 0], "color": "rgb(178,138,56)"}, {"from": [-11, 12, -7.5], "to": [-4, 18, -5], "origin": [-7, 26, 0], "rot": [0, 0, 0], "color": "rgb(242,198,86)"}], "children": []}, {"name": "leg_r", "origin": [7, 26, 0], "rotation": [0, 0, 0], "cubes": [{"from": [3, 0, -6], "to": [12, 27, 6], "origin": [7, 26, 0], "rot": [0, 0, 0], "color": "rgb(178,138,56)"}, {"from": [4, 12, -7.5], "to": [11, 18, -5], "origin": [7, 26, 0], "rot": [0, 0, 0], "color": "rgb(242,198,86)"}], "children": []}, {"name": "torso", "origin": [0, 34, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-13, 34, -9], "to": [13, 58, 9], "origin": [0, 34, 0], "rot": [0, 0, 0], "color": "rgb(54,60,74)"}, {"from": [-10, 36, -9.8], "to": [10, 56, -8.5], "origin": [0, 34, 0], "rot": [0, 0, 0], "color": "rgb(178,138,56)"}, {"from": [-5, 41, -10.8], "to": [5, 51, -8], "origin": [0, 34, 0], "rot": [0, 0, 0], "color": "rgb(72,220,255)"}, {"from": [-21, 50, -8], "to": [-12, 63, 8], "origin": [0, 34, 0], "rot": [0, 0, 0], "color": "rgb(242,198,86)"}, {"from": [12, 50, -8], "to": [21, 63, 8], "origin": [0, 34, 0], "rot": [0, 0, 0], "color": "rgb(242,198,86)"}], "children": [{"name": "head", "origin": [0, 58, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-6, 58, -6], "to": [6, 70, 6], "origin": [0, 58, 0], "rot": [0, 0, 0], "color": "rgb(178,138,56)"}, {"from": [-1.5, 68, -7], "to": [1.5, 76, 5], "origin": [0, 58, 0], "rot": [0, 0, 0], "color": "rgb(242,198,86)"}, {"from": [-4.5, 62, -6.6], "to": [4.5, 65, -5], "origin": [0, 58, 0], "rot": [0, 0, 0], "color": "rgb(72,220,255)"}], "children": []}, {"name": "gear_back", "origin": [0, 48, 12], "rotation": [0, 0, 0], "cubes": [{"from": [-14, 34, 10], "to": [14, 62, 12.5], "origin": [0, 48, 12], "rot": [0, 0, 0], "color": "rgb(242,198,86)"}, {"from": [-12, 36, 10.5], "to": [12, 60, 12], "origin": [0, 48, 12], "rot": [0, 0, 45], "color": "rgb(255,114,58)"}, {"from": [-4, 44, 9.5], "to": [4, 52, 13.5], "origin": [0, 48, 12], "rot": [0, 0, 0], "color": "rgb(72,220,255)"}], "children": []}, {"name": "arm_l", "origin": [-16, 54, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-21, 30, -5], "to": [-13, 56, 5], "origin": [-16, 54, 0], "rot": [0, 0, 0], "color": "rgb(178,138,56)"}, {"from": [-23, 24, -10], "to": [-20, 48, 10], "origin": [-16, 54, 0], "rot": [0, 0, 0], "color": "rgb(242,198,86)"}], "children": []}, {"name": "arm_r", "origin": [16, 54, 0], "rotation": [0, 0, 0], "cubes": [{"from": [13, 32, -5], "to": [21, 56, 5], "origin": [16, 54, 0], "rot": [0, 0, 0], "color": "rgb(178,138,56)"}, {"from": [15, 22, -14], "to": [19, 34, -8], "origin": [16, 54, 0], "rot": [0, 0, 0], "color": "rgb(255,114,58)"}, {"from": [15.5, 6, -36], "to": [18.5, 34, -14], "origin": [16, 54, 0], "rot": [0, 0, 0], "color": "rgb(242,198,86)"}, {"from": [16, 0, -44], "to": [18, 36, -34], "origin": [16, 54, 0], "rot": [0, 0, 0], "color": "rgb(72,220,255)"}], "children": []}]}]}]}, "anims": {"idle": {"loop": "loop", "len": 2.0, "tracks": {"gear_back": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, 0.0, 360.0]}], "torso": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 1.0, "v": [0.0, 1.5, 0.0]}, {"ch": "position", "t": 2.0, "v": [0.0, 0.0, 0.0]}]}}, "walk": {"loop": "loop", "len": 1.0, "tracks": {"gear_back": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [0.0, 0.0, 360.0]}], "leg_l": [{"ch": "rotation", "t": 0.0, "v": [-28.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.5, "v": [28.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [-28.0, 0.0, 0.0]}], "leg_r": [{"ch": "rotation", "t": 0.0, "v": [28.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.5, "v": [-28.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [28.0, 0.0, 0.0]}]}}, "attack_1": {"loop": "once", "len": 0.7, "tracks": {"torso": [{"ch": "rotation", "t": 0.0, "v": [0.0, -35.0, 0.0]}, {"ch": "rotation", "t": 0.3, "v": [15.0, 45.0, 0.0]}, {"ch": "rotation", "t": 0.7, "v": [0.0, 0.0, 0.0]}], "arm_r": [{"ch": "rotation", "t": 0.0, "v": [-45.0, 0.0, 45.0]}, {"ch": "rotation", "t": 0.3, "v": [40.0, -35.0, -30.0]}, {"ch": "rotation", "t": 0.7, "v": [0.0, 0.0, 0.0]}]}}, "skill_1": {"loop": "once", "len": 1.5, "tracks": {"arm_l": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.6, "v": [-75.0, 40.0, 0.0]}, {"ch": "rotation", "t": 1.5, "v": [0.0, 0.0, 0.0]}], "arm_r": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.6, "v": [-75.0, -40.0, 0.0]}, {"ch": "rotation", "t": 1.5, "v": [0.0, 0.0, 0.0]}], "gear_back": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.5, "v": [0.0, 0.0, -720.0]}]}}, "skill_2": {"loop": "once", "len": 1.5, "tracks": {"torso": [{"ch": "rotation", "t": 0.0, "v": [-14.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.2, "v": [-14.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.5, "v": [0.0, 0.0, 0.0]}], "gear_back": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.5, "v": [0.0, 0.0, 1080.0]}]}}, "phase_shift": {"loop": "once", "len": 1.6, "tracks": {"torso": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 0.8, "v": [0.0, 12.0, 0.0]}, {"ch": "position", "t": 1.6, "v": [0.0, 0.0, 0.0]}], "gear_back": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.6, "v": [0.0, 0.0, 1440.0]}]}}, "death": {"loop": "hold", "len": 1.5, "tracks": {"pelvis": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 1.4, "v": [0.0, -24.0, 0.0]}, {"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.4, "v": [82.0, 0.0, 0.0]}]}}}}, "malakar_deathking": {"id": "malakar_deathking", "tree": {"name": "root", "origin": [0, 0, 0], "rotation": [0, 0, 0], "cubes": [], "children": [{"name": "body", "origin": [0, 28, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-8, 4, -7], "to": [8, 28, 7], "origin": [0, 28, 0], "rot": [0, 0, 0], "color": "rgb(68,52,96)"}, {"from": [-9, 28, -6], "to": [9, 48, 6], "origin": [0, 28, 0], "rot": [0, 0, 0], "color": "rgb(32,26,46)"}, {"from": [-7, 39, -6.8], "to": [7, 42, -5.5], "origin": [0, 28, 0], "rot": [0, 0, 0], "color": "rgb(232,226,212)"}, {"from": [-6, 33, -6.8], "to": [6, 36, -5.5], "origin": [0, 28, 0], "rot": [0, 0, 0], "color": "rgb(232,226,212)"}, {"from": [-3, 35, -7.2], "to": [3, 41, -5.5], "origin": [0, 28, 0], "rot": [0, 0, 0], "color": "rgb(72,240,216)"}, {"from": [-12, 8, 6], "to": [12, 50, 9], "origin": [0, 28, 0], "rot": [10, 0, 0], "color": "rgb(68,52,96)"}], "children": [{"name": "head", "origin": [0, 48, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-5, 48, -5], "to": [5, 58, 5], "origin": [0, 48, 0], "rot": [0, 0, 0], "color": "rgb(232,226,212)"}, {"from": [-6, 57, -6], "to": [6, 62, 6], "origin": [0, 48, 0], "rot": [0, 0, 0], "color": "rgb(238,192,74)"}, {"from": [-6, 62, -6], "to": [-3.5, 67, -3.5], "origin": [0, 48, 0], "rot": [0, 0, 0], "color": "rgb(238,192,74)"}, {"from": [3.5, 62, -6], "to": [6, 67, -3.5], "origin": [0, 48, 0], "rot": [0, 0, 0], "color": "rgb(238,192,74)"}, {"from": [-1.5, 62, -6], "to": [1.5, 69, -3.5], "origin": [0, 48, 0], "rot": [0, 0, 0], "color": "rgb(195,68,255)"}, {"from": [-3.5, 52, -5.6], "to": [3.5, 54, -4.5], "origin": [0, 48, 0], "rot": [0, 0, 0], "color": "rgb(72,240,216)"}], "children": []}, {"name": "orb_left", "origin": [-16, 46, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-19, 43, -3], "to": [-13, 49, 3], "origin": [-16, 46, 0], "rot": [0, 0, 0], "color": "rgb(72,240,216)"}], "children": []}, {"name": "orb_right", "origin": [16, 46, 0], "rotation": [0, 0, 0], "cubes": [{"from": [13, 43, -3], "to": [19, 49, 3], "origin": [16, 46, 0], "rot": [0, 0, 0], "color": "rgb(195,68,255)"}], "children": []}, {"name": "arm_left", "origin": [-11, 45, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-14, 24, -3], "to": [-9, 46, 3], "origin": [-11, 45, 0], "rot": [0, 0, 0], "color": "rgb(232,226,212)"}], "children": []}, {"name": "arm_right", "origin": [11, 45, 0], "rotation": [0, 0, 0], "cubes": [{"from": [9, 24, -3], "to": [14, 46, 3], "origin": [11, 45, 0], "rot": [0, 0, 0], "color": "rgb(232,226,212)"}, {"from": [10, 4, -18], "to": [12, 56, -16], "origin": [11, 45, 0], "rot": [0, 0, 0], "color": "rgb(32,26,46)"}, {"from": [10.5, 46, -34], "to": [11.5, 56, -16], "origin": [11, 45, 0], "rot": [0, 0, 0], "color": "rgb(72,240,216)"}, {"from": [10.5, 39, -38], "to": [11.5, 48, -32], "origin": [11, 45, 0], "rot": [0, 0, 0], "color": "rgb(195,68,255)"}], "children": []}]}]}, "anims": {"idle": {"loop": "loop", "len": 2.0, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 2.0, 0.0]}, {"ch": "position", "t": 1.0, "v": [0.0, 6.0, 0.0]}, {"ch": "position", "t": 2.0, "v": [0.0, 2.0, 0.0]}], "orb_left": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 1.0, "v": [0.0, 7.0, 5.0]}, {"ch": "position", "t": 2.0, "v": [0.0, 0.0, 0.0]}], "orb_right": [{"ch": "position", "t": 0.0, "v": [0.0, 7.0, -5.0]}, {"ch": "position", "t": 1.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 2.0, "v": [0.0, 7.0, -5.0]}]}}, "walk": {"loop": "loop", "len": 0.8, "tracks": {"body": [{"ch": "rotation", "t": 0.0, "v": [15.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.8, "v": [15.0, 0.0, 0.0]}, {"ch": "position", "t": 0.0, "v": [0.0, 4.0, 0.0]}, {"ch": "position", "t": 0.4, "v": [0.0, 7.0, 0.0]}, {"ch": "position", "t": 0.8, "v": [0.0, 4.0, 0.0]}]}}, "attack_1": {"loop": "once", "len": 0.6, "tracks": {"body": [{"ch": "rotation", "t": 0.0, "v": [0.0, -32.0, 0.0]}, {"ch": "rotation", "t": 0.25, "v": [12.0, 42.0, 0.0]}, {"ch": "rotation", "t": 0.6, "v": [0.0, 0.0, 0.0]}], "arm_right": [{"ch": "rotation", "t": 0.0, "v": [-65.0, 0.0, 35.0]}, {"ch": "rotation", "t": 0.25, "v": [35.0, -35.0, -20.0]}, {"ch": "rotation", "t": 0.6, "v": [0.0, 0.0, 0.0]}]}}, "skill_1": {"loop": "once", "len": 1.4, "tracks": {"arm_left": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.6, "v": [-125.0, 0.0, -25.0]}, {"ch": "rotation", "t": 1.4, "v": [0.0, 0.0, 0.0]}], "arm_right": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.6, "v": [-125.0, 0.0, 25.0]}, {"ch": "rotation", "t": 1.4, "v": [0.0, 0.0, 0.0]}]}}, "skill_2": {"loop": "once", "len": 1.2, "tracks": {"arm_left": [{"ch": "rotation", "t": 0.0, "v": [-95.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.8, "v": [-95.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.2, "v": [0.0, 0.0, 0.0]}], "head": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.5, "v": [-20.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.2, "v": [0.0, 0.0, 0.0]}]}}, "phase_shift": {"loop": "once", "len": 1.8, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 2.0, 0.0]}, {"ch": "position", "t": 0.9, "v": [0.0, 18.0, 0.0]}, {"ch": "position", "t": 1.8, "v": [0.0, 4.0, 0.0]}]}}, "death": {"loop": "hold", "len": 1.5, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 2.0, 0.0]}, {"ch": "position", "t": 1.3, "v": [0.0, -20.0, 0.0]}, {"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.3, "v": [-72.0, 0.0, 0.0]}]}}}}, "astrarion_dragon": {"id": "astrarion_dragon", "tree": {"name": "root", "origin": [0, 0, 0], "rotation": [0, 0, 0], "cubes": [], "children": [{"name": "body", "origin": [0, 24, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-12, 16, -18], "to": [12, 36, 18], "origin": [0, 24, 0], "rot": [0, 0, 0], "color": "rgb(44,48,66)"}, {"from": [-7, 15, -14], "to": [7, 20, 10], "origin": [0, 24, 0], "rot": [0, 0, 0], "color": "rgb(110,205,255)"}, {"from": [-1.5, 36, -12], "to": [1.5, 42, -4], "origin": [0, 24, 0], "rot": [0, 0, 0], "color": "rgb(255,215,110)"}, {"from": [-1.5, 36, 2], "to": [1.5, 42, 10], "origin": [0, 24, 0], "rot": [0, 0, 0], "color": "rgb(178,82,250)"}], "children": [{"name": "neck", "origin": [0, 30, -18], "rotation": [0, 0, 0], "cubes": [{"from": [-6, 26, -34], "to": [6, 38, -16], "origin": [0, 30, -18], "rot": [0, 0, 0], "color": "rgb(44,48,66)"}], "children": [{"name": "head", "origin": [0, 34, -34], "rotation": [0, 0, 0], "cubes": [{"from": [-7, 30, -52], "to": [7, 41, -32], "origin": [0, 34, -34], "rot": [0, 0, 0], "color": "rgb(44,48,66)"}, {"from": [-7.4, 36, -44], "to": [-6.5, 39, -39], "origin": [0, 34, -34], "rot": [0, 0, 0], "color": "rgb(110,205,255)"}, {"from": [6.5, 36, -44], "to": [7.4, 39, -39], "origin": [0, 34, -34], "rot": [0, 0, 0], "color": "rgb(178,82,250)"}, {"from": [-8, 40, -38], "to": [-5, 52, -22], "origin": [0, 34, -34], "rot": [22, 0, -15], "color": "rgb(255,215,110)"}, {"from": [5, 40, -38], "to": [8, 52, -22], "origin": [0, 34, -34], "rot": [22, 0, 15], "color": "rgb(255,215,110)"}], "children": []}]}, {"name": "wing_l", "origin": [-12, 34, -6], "rotation": [0, 0, 0], "cubes": [{"from": [-66, 33, -9], "to": [-12, 37, -5], "origin": [-12, 34, -6], "rot": [0, 0, 0], "color": "rgb(255,215,110)"}, {"from": [-64, 32, -6], "to": [-12, 35.5, 18], "origin": [-12, 34, -6], "rot": [0, 0, 0], "color": "rgb(68,74,102)"}, {"from": [-58, 33, -2], "to": [-18, 34.5, 12], "origin": [-12, 34, -6], "rot": [0, 0, 0], "color": "rgb(110,205,255)"}], "children": []}, {"name": "wing_r", "origin": [12, 34, -6], "rotation": [0, 0, 0], "cubes": [{"from": [12, 33, -9], "to": [66, 37, -5], "origin": [12, 34, -6], "rot": [0, 0, 0], "color": "rgb(255,215,110)"}, {"from": [12, 32, -6], "to": [64, 35.5, 18], "origin": [12, 34, -6], "rot": [0, 0, 0], "color": "rgb(68,74,102)"}, {"from": [18, 33, -2], "to": [58, 34.5, 12], "origin": [12, 34, -6], "rot": [0, 0, 0], "color": "rgb(178,82,250)"}], "children": []}, {"name": "tail", "origin": [0, 24, 18], "rotation": [0, 0, 0], "cubes": [{"from": [-6, 18, 18], "to": [6, 28, 48], "origin": [0, 24, 18], "rot": [0, 0, 0], "color": "rgb(44,48,66)"}, {"from": [-10, 20, 48], "to": [10, 24, 64], "origin": [0, 24, 18], "rot": [0, 0, 0], "color": "rgb(110,205,255)"}], "children": []}]}]}, "anims": {"idle": {"loop": "loop", "len": 2.0, "tracks": {"wing_l": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, -14.0]}, {"ch": "rotation", "t": 1.0, "v": [0.0, 0.0, 18.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, 0.0, -14.0]}], "wing_r": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 14.0]}, {"ch": "rotation", "t": 1.0, "v": [0.0, 0.0, -18.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, 0.0, 14.0]}], "tail": [{"ch": "rotation", "t": 0.0, "v": [0.0, -16.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [0.0, 16.0, 0.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, -16.0, 0.0]}]}}, "walk": {"loop": "loop", "len": 0.8, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 0.4, "v": [0.0, 3.0, 0.0]}, {"ch": "position", "t": 0.8, "v": [0.0, 0.0, 0.0]}], "wing_l": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, -20.0]}, {"ch": "rotation", "t": 0.4, "v": [0.0, 0.0, 14.0]}, {"ch": "rotation", "t": 0.8, "v": [0.0, 0.0, -20.0]}], "wing_r": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 20.0]}, {"ch": "rotation", "t": 0.4, "v": [0.0, 0.0, -14.0]}, {"ch": "rotation", "t": 0.8, "v": [0.0, 0.0, 20.0]}]}}, "attack_1": {"loop": "once", "len": 0.7, "tracks": {"body": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.35, "v": [0.0, 180.0, 0.0]}, {"ch": "rotation", "t": 0.7, "v": [0.0, 360.0, 0.0]}], "tail": [{"ch": "rotation", "t": 0.0, "v": [0.0, -30.0, 0.0]}, {"ch": "rotation", "t": 0.35, "v": [0.0, 45.0, 0.0]}, {"ch": "rotation", "t": 0.7, "v": [0.0, 0.0, 0.0]}]}}, "skill_1": {"loop": "once", "len": 1.6, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 0.6, "v": [0.0, 26.0, 0.0]}, {"ch": "position", "t": 1.6, "v": [0.0, 0.0, 0.0]}], "wing_l": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, -30.0]}, {"ch": "rotation", "t": 0.4, "v": [0.0, 0.0, 35.0]}, {"ch": "rotation", "t": 0.8, "v": [0.0, 0.0, -30.0]}, {"ch": "rotation", "t": 1.2, "v": [0.0, 0.0, 35.0]}, {"ch": "rotation", "t": 1.6, "v": [0.0, 0.0, 0.0]}], "wing_r": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 30.0]}, {"ch": "rotation", "t": 0.4, "v": [0.0, 0.0, -35.0]}, {"ch": "rotation", "t": 0.8, "v": [0.0, 0.0, 30.0]}, {"ch": "rotation", "t": 1.2, "v": [0.0, 0.0, -35.0]}, {"ch": "rotation", "t": 1.6, "v": [0.0, 0.0, 0.0]}]}}, "skill_2": {"loop": "once", "len": 1.3, "tracks": {"neck": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.5, "v": [-45.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.3, "v": [0.0, 0.0, 0.0]}]}}, "phase_shift": {"loop": "once", "len": 2.0, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 1.0, "v": [0.0, 32.0, 0.0]}, {"ch": "position", "t": 2.0, "v": [0.0, 0.0, 0.0]}]}}, "death": {"loop": "hold", "len": 1.6, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "position", "t": 1.5, "v": [0.0, -18.0, 0.0]}, {"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.5, "v": [0.0, 0.0, 85.0]}]}}}}, "nova_etheria": {"id": "nova_etheria", "tree": {"name": "root", "origin": [0, 0, 0], "rotation": [0, 0, 0], "cubes": [], "children": [{"name": "body", "origin": [0, 36, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-8, 12, -6], "to": [8, 38, 6], "origin": [0, 36, 0], "rot": [0, 0, 0], "color": "rgb(250,244,224)"}, {"from": [0, 12, -6.4], "to": [8.4, 38, 6.4], "origin": [0, 36, 0], "rot": [0, 0, 0], "color": "rgb(36,24,58)"}, {"from": [-7, 38, -5], "to": [7, 56, 5], "origin": [0, 36, 0], "rot": [0, 0, 0], "color": "rgb(255,212,92)"}, {"from": [-3.5, 43, -6.4], "to": [3.5, 50, -4], "origin": [0, 36, 0], "rot": [0, 0, 0], "color": "rgb(255,148,210)"}], "children": [{"name": "head", "origin": [0, 56, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-5, 56, -5], "to": [5, 66, 5], "origin": [0, 56, 0], "rot": [0, 0, 0], "color": "rgb(250,244,224)"}, {"from": [-6, 65, -4], "to": [6, 70, 4], "origin": [0, 56, 0], "rot": [0, 0, 0], "color": "rgb(255,212,92)"}, {"from": [-11, 69, 2], "to": [11, 75, 4], "origin": [0, 56, 0], "rot": [0, 0, 0], "color": "rgb(255,212,92)"}], "children": []}, {"name": "celestial_ring", "origin": [0, 46, 10], "rotation": [0, 0, 0], "cubes": [{"from": [-20, 63, 9], "to": [20, 67, 11], "origin": [0, 46, 10], "rot": [0, 0, 0], "color": "rgb(255,212,92)"}, {"from": [-20, 25, 9], "to": [20, 29, 11], "origin": [0, 46, 10], "rot": [0, 0, 0], "color": "rgb(138,56,226)"}, {"from": [-22, 27, 9], "to": [-18, 65, 11], "origin": [0, 46, 10], "rot": [0, 0, 0], "color": "rgb(78,226,178)"}, {"from": [18, 27, 9], "to": [22, 65, 11], "origin": [0, 46, 10], "rot": [0, 0, 0], "color": "rgb(255,148,210)"}], "children": []}, {"name": "wings_life", "origin": [-8, 50, 6], "rotation": [0, 0, 0], "cubes": [{"from": [-46, 48, 5], "to": [-8, 58, 7], "origin": [-8, 50, 6], "rot": [0, 0, 0], "color": "rgb(78,226,178)"}, {"from": [-38, 36, 5], "to": [-8, 45, 7], "origin": [-8, 50, 6], "rot": [0, 0, 0], "color": "rgb(250,244,224)"}, {"from": [-30, 24, 5], "to": [-8, 32, 7], "origin": [-8, 50, 6], "rot": [0, 0, 0], "color": "rgb(255,212,92)"}], "children": []}, {"name": "wings_void", "origin": [8, 50, 6], "rotation": [0, 0, 0], "cubes": [{"from": [8, 48, 5], "to": [46, 58, 7], "origin": [8, 50, 6], "rot": [0, 0, 0], "color": "rgb(138,56,226)"}, {"from": [8, 36, 5], "to": [38, 45, 7], "origin": [8, 50, 6], "rot": [0, 0, 0], "color": "rgb(36,24,58)"}, {"from": [8, 24, 5], "to": [30, 32, 7], "origin": [8, 50, 6], "rot": [0, 0, 0], "color": "rgb(255,148,210)"}], "children": []}, {"name": "arm_left", "origin": [-10, 52, 0], "rotation": [0, 0, 0], "cubes": [{"from": [-13, 34, -2], "to": [-8, 54, 2], "origin": [-10, 52, 0], "rot": [0, 0, 0], "color": "rgb(78,226,178)"}], "children": []}, {"name": "arm_right", "origin": [10, 52, 0], "rotation": [0, 0, 0], "cubes": [{"from": [8, 34, -2], "to": [13, 54, 2], "origin": [10, 52, 0], "rot": [0, 0, 0], "color": "rgb(138,56,226)"}, {"from": [9.5, 16, -24], "to": [11.5, 64, -22], "origin": [10, 52, 0], "rot": [0, 0, 0], "color": "rgb(255,212,92)"}, {"from": [8.5, 62, -26], "to": [12.5, 72, -20], "origin": [10, 52, 0], "rot": [0, 0, 0], "color": "rgb(255,148,210)"}], "children": []}]}]}, "anims": {"idle": {"loop": "loop", "len": 2.0, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 4.0, 0.0]}, {"ch": "position", "t": 1.0, "v": [0.0, 10.0, 0.0]}, {"ch": "position", "t": 2.0, "v": [0.0, 4.0, 0.0]}], "celestial_ring": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, 0.0, 360.0]}], "wings_life": [{"ch": "rotation", "t": 0.0, "v": [0.0, -12.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [0.0, 14.0, 0.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, -12.0, 0.0]}], "wings_void": [{"ch": "rotation", "t": 0.0, "v": [0.0, 12.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [0.0, -14.0, 0.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, 12.0, 0.0]}]}}, "walk": {"loop": "loop", "len": 1.0, "tracks": {"body": [{"ch": "rotation", "t": 0.0, "v": [10.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [10.0, 0.0, 0.0]}, {"ch": "position", "t": 0.0, "v": [0.0, 6.0, 0.0]}, {"ch": "position", "t": 0.5, "v": [0.0, 10.0, 0.0]}, {"ch": "position", "t": 1.0, "v": [0.0, 6.0, 0.0]}], "celestial_ring": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.0, "v": [0.0, 0.0, 360.0]}]}}, "attack_1": {"loop": "once", "len": 0.6, "tracks": {"arm_right": [{"ch": "rotation", "t": 0.0, "v": [-95.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.3, "v": [25.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.6, "v": [0.0, 0.0, 0.0]}]}}, "skill_1": {"loop": "once", "len": 1.6, "tracks": {"arm_left": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.7, "v": [-85.0, 0.0, -45.0]}, {"ch": "rotation", "t": 1.6, "v": [0.0, 0.0, 0.0]}], "arm_right": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 0.7, "v": [-85.0, 0.0, 45.0]}, {"ch": "rotation", "t": 1.6, "v": [0.0, 0.0, 0.0]}]}}, "skill_2": {"loop": "once", "len": 1.5, "tracks": {"wings_life": [{"ch": "rotation", "t": 0.0, "v": [0.0, 35.0, 0.0]}, {"ch": "rotation", "t": 0.6, "v": [0.0, -40.0, 0.0]}, {"ch": "rotation", "t": 1.5, "v": [0.0, 0.0, 0.0]}], "wings_void": [{"ch": "rotation", "t": 0.0, "v": [0.0, -35.0, 0.0]}, {"ch": "rotation", "t": 0.6, "v": [0.0, 40.0, 0.0]}, {"ch": "rotation", "t": 1.5, "v": [0.0, 0.0, 0.0]}], "celestial_ring": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.5, "v": [0.0, 0.0, 1080.0]}]}}, "phase_shift": {"loop": "once", "len": 2.0, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 4.0, 0.0]}, {"ch": "position", "t": 1.0, "v": [0.0, 22.0, 0.0]}, {"ch": "position", "t": 2.0, "v": [0.0, 6.0, 0.0]}], "celestial_ring": [{"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 2.0, "v": [0.0, 0.0, 1440.0]}]}}, "death": {"loop": "hold", "len": 1.8, "tracks": {"body": [{"ch": "position", "t": 0.0, "v": [0.0, 6.0, 0.0]}, {"ch": "position", "t": 1.8, "v": [0.0, 30.0, 0.0]}, {"ch": "rotation", "t": 0.0, "v": [0.0, 0.0, 0.0]}, {"ch": "rotation", "t": 1.8, "v": [0.0, 360.0, 0.0]}]}}}}};
+
+const BOSSES = [
+  {
+    id: 'Sylvanis_Corrupted_Spirit', tier: 'T1', name: '실바니스: 타락한 세계수의 수호정령',
+    modelId: 'sylvanis_spirit', dropTable: 'Drop_Sylvanis_Boss', hp: 4500, partySize: 3, partyDps: 110,
+    color: '#22c55e', accent: '#a855f7', viewCenterY: 34, viewScale: 2.3, arenaScale: 0.72,
+    moveDesc: '이동: 부유 순찰 + 덩굴 도약(Vine Dash) | 크기: 4.2B', meta: '권장 2~4인 · HP 4,500 · 2페이즈 50%',
+    phase2At: 0.50, phase3At: null, summonName: '생명의 핵', moveStyle: 'float',
+    skills: [
+      { key: 'attack_1', name: '가시 채찍 (Sylvanis_Basic_VineLash)', kind: '근접 부채꼴', desc: '전방 95° 5.5B 타격(12 피해) + 독 디버프.' },
+      { key: 'skill_1', name: '역병 포자 개화 (Sylvanis_Spore_Bloom)', kind: '광역 전조 + 힐링', desc: '2초 원형 전조 후 반경 7B 폭발(18 피해). 외곽에 정화의 바람(치유 +6) 발생.' },
+      { key: 'skill_2', name: '속박의 덩굴 감옥 (Sylvanis_Root_Prison)', kind: '원거리 타겟팅', desc: '가장 먼 유저 아래 1.5초 경고 후 3초 속박(15 피해).' },
+      { key: 'phase_shift', name: '2페이즈: 생명의 핵 공명', kind: '50% 기믹', desc: '이속 증가 + 생명의 핵 소환. 핵 정화 시 파티 전원 치유 & 보스 약화.' }
+    ],
+    drops: [
+      { id: 'Raid_Token_Purified', label: '정화의 성흔 주화', cat: '공용', min: 3, max: 6, chance: 1.0 },
+      { id: 'Sylvanis_Heart_Material', label: '타락한 세계수의 심장', cat: 'RPG 재료', min: 1, max: 2, chance: 1.0 },
+      { id: 'Golden_Mandragora_Seed', label: '황금 만드라고라 씨앗', cat: '힐링/농사', min: 1, max: 3, chance: 0.75 },
+      { id: 'WorldTree_Fertilizer', label: '숲의 정령 축복 비료', cat: '힐링/농사', min: 2, max: 5, chance: 0.85 },
+      { id: 'Sylvanis_Thorn_Staff', label: '실바니스의 가시 지팡이', cat: 'RPG 무기', min: 1, max: 1, chance: 0.18 },
+      { id: 'Sylvanis_Spirit_Ring', label: '정령왕의 수피 반지', cat: 'RPG 장신구', min: 1, max: 1, chance: 0.25 },
+      { id: 'WorldTree_Bonsai_Trophy', label: '세계수 미니 분재 트로피', cat: '하우징 가구', min: 1, max: 1, chance: 0.30 }
+    ]
+  },
+  {
+    id: 'Charybdis_Abyss_Leviathan', tier: 'T2', name: '카리브디스: 심연의 포식 레비아탄',
+    modelId: 'charybdis_leviathan', dropTable: 'Drop_Charybdis_Boss', hp: 9500, partySize: 5, partyDps: 210,
+    color: '#06b6d4', accent: '#ef4444', viewCenterY: 20, viewScale: 1.9, arenaScale: 0.65,
+    moveDesc: '이동: 다관절 S-커브 유영 + 돌진 | 크기: 9.0B', meta: '권장 4~6인 · HP 9,500 · 2페이즈 50%',
+    phase2At: 0.50, phase3At: null, summonName: '심연의 아귀 x3', moveStyle: 'serpent',
+    skills: [
+      { key: 'attack_1', name: '심해의 턱 (Charybdis_Basic_Bite)', kind: '돌진 물기', desc: '전방 도약 후 단일/부채꼴 강타(16 피해) + 넉백.' },
+      { key: 'skill_1', name: '마엘스트롬 소용돌이 (Charybdis_Maelstrom_Vortex)', kind: '흡인 + 폭발', desc: '반경 14B 유저를 중앙으로 2회 끌어당긴 뒤 수압 폭발(22 피해).' },
+      { key: 'skill_2', name: '심연의 수압 브레스 (Charybdis_Abyss_Beam)', kind: '직선 관통', desc: '1.6초 전조 레이저 후 22B 관통 고압 브레스(26 피해 + 둔화).' },
+      { key: 'phase_shift', name: '2페이즈: 심해의 격노', kind: '50% 소환', desc: '심연의 아귀 3마리 소환 + 이동속도 상승.' }
+    ],
+    drops: [
+      { id: 'Raid_Token_Purified', label: '정화의 성흔 주화', cat: '공용', min: 5, max: 9, chance: 1.0 },
+      { id: 'Charybdis_Scale_Material', label: '심연의 레비아탄 비늘', cat: 'RPG 재료', min: 2, max: 4, chance: 1.0 },
+      { id: 'Abyss_Flow_Stone', label: '해류의 마력석', cat: 'RPG 강화', min: 1, max: 2, chance: 0.70 },
+      { id: 'Abyssal_Pearl_Sashimi', label: '심해 진주 횟감', cat: '힐링/요리', min: 2, max: 4, chance: 0.85 },
+      { id: 'Golden_Fishing_Reel', label: '황금 심해 낚시 릴', cat: '힐링/낚시', min: 1, max: 1, chance: 0.22 },
+      { id: 'Charybdis_Fang_Dagger', label: '레비아탄의 송곳니 단검', cat: 'RPG 무기', min: 1, max: 1, chance: 0.18 },
+      { id: 'Mini_Leviathan_Aquarium', label: '미니 레비아탄 수조', cat: '하우징 가구', min: 1, max: 1, chance: 0.25 }
+    ]
+  },
+  {
+    id: 'Chronos_Clockwork_Titan', tier: 'T3', name: '크로노스-IX: 태엽장치 심판관',
+    modelId: 'chronos_titan', dropTable: 'Drop_Chronos_Boss', hp: 16000, partySize: 6, partyDps: 330,
+    color: '#eab308', accent: '#38bdf8', viewCenterY: 38, viewScale: 2.0, arenaScale: 0.68,
+    moveDesc: '이동: 중장갑 이족보행 + 2페 시간 도약(순간이동) | 크기: 5.5B', meta: '권장 5~8인 · HP 16,000 · 2페이즈 45%',
+    phase2At: 0.45, phase3At: null, summonName: '시간 역장', moveStyle: 'heavy',
+    skills: [
+      { key: 'attack_1', name: '시계바늘 대검 (Chronos_Basic_Cleave)', kind: '광역 횡베기', desc: '120° 6.5B 강타(20 피해) + 채굴 피로 디버프.' },
+      { key: 'skill_1', name: '시간 정지 역장 (Chronos_Chrono_Stasis)', kind: '대형 원형 기믹', desc: '2.2초 전조 후 반경 10B 정지 역장 폭발(24 피해 + 극강 슬로우).' },
+      { key: 'skill_2', name: '톱니바퀴 일제 사격 (Chronos_Gear_Barrage)', kind: '360° 탄막', desc: '8방향 회전 톱니바퀴 투사체 발사(각 16 피해).' },
+      { key: 'phase_shift', name: '2페이즈: 오버클럭 시간 도약', kind: '45% 기믹', desc: '무작위 유저 뒤로 순간이동 후 즉시 충격파(22 피해).' }
+    ],
+    drops: [
+      { id: 'Raid_Token_Purified', label: '정화의 성흔 주화', cat: '공용', min: 8, max: 12, chance: 1.0 },
+      { id: 'Chronos_Overclock_Core', label: '오버클럭 태엽 코어', cat: 'RPG 재료', min: 1, max: 2, chance: 1.0 },
+      { id: 'Chronos_Hourglass_Relic', label: '시간의 모래시계', cat: 'RPG 유물', min: 1, max: 1, chance: 0.22 },
+      { id: 'Chronos_Hand_Greatsword', label: '크로노스의 시계바늘 대검', cat: 'RPG 무기', min: 1, max: 1, chance: 0.16 },
+      { id: 'Auto_Harvest_Scarecrow_BP', label: '자동 수확 태엽 허수아비 설계도', cat: '힐링/농사', min: 1, max: 1, chance: 0.35 },
+      { id: 'Eternal_Music_Box', label: '영원히 울리는 황금 오르골', cat: '하우징 가구', min: 1, max: 1, chance: 0.28 }
+    ]
+  },
+  {
+    id: 'Malakar_Death_King', tier: 'T4', name: '말라카르: 영원한 밤의 죽음의 왕',
+    modelId: 'malakar_deathking', dropTable: 'Drop_Malakar_Boss', hp: 24000, partySize: 8, partyDps: 470,
+    color: '#a855f7', accent: '#2dd4bf', viewCenterY: 36, viewScale: 2.1, arenaScale: 0.70,
+    moveDesc: '이동: 망령 활공 + 흡혈 낫 연격 | 크기: 4.8B', meta: '권장 6~10인 · HP 24,000 · 2페이즈 40%',
+    phase2At: 0.40, phase3At: null, summonName: '뼈 기사 x3', moveStyle: 'glide',
+    skills: [
+      { key: 'attack_1', name: '사신의 일격 (Malakar_Basic_Reap)', kind: '흡혈 낫 베기', desc: '전방 110° 23 피해 + 보스 체력 25 자가 회복.' },
+      { key: 'skill_2', name: '죽음의 낙인 (Malakar_Mark_Of_Doom)', kind: '산개 표식', desc: '무작위 2인에게 4초 폭탄 낙인(만료 시 반경 5B 28 피해).' },
+      { key: 'skill_1', name: '망자의 행진 (Malakar_Undead_March)', kind: '소환 + 방어막', desc: '뼈 기사 3기 소환 + 보스 저항 버프 부여.' },
+      { key: 'phase_shift', name: '2페이즈: 영혼 수확의 밤', kind: '40% 리치 각성', desc: '주위 시야 차단 후 12방향 영혼 해골탄 일제 방출.' }
+    ],
+    drops: [
+      { id: 'Raid_Token_Purified', label: '정화의 성흔 주화', cat: '공용', min: 10, max: 16, chance: 1.0 },
+      { id: 'Malakar_Broken_Crown', label: '죽음의 왕의 부서진 왕관', cat: 'RPG 재료', min: 1, max: 1, chance: 0.80 },
+      { id: 'Immortal_Soul_Tea_Leaf', label: '불로초 영혼차 찻잎', cat: '힐링/요리', min: 2, max: 4, chance: 0.85 },
+      { id: 'Malakar_Soul_Scythe', label: '말라카르의 영혼 수확 낫', cat: 'RPG 무기', min: 1, max: 1, chance: 0.15 },
+      { id: 'Immortal_Bone_Ring', label: '불멸자의 뼈 반지', cat: 'RPG 장신구', min: 1, max: 1, chance: 0.20 },
+      { id: 'Ghost_Pumpkin_Lantern_Set', label: '유령 영혼불 랜턴 세트', cat: '하우징 가구', min: 1, max: 1, chance: 0.35 },
+      { id: 'Ghost_Cat_Pet_Token', label: '망령 고양이 펫 소환권', cat: '코스메틱/펫', min: 1, max: 1, chance: 0.12 }
+    ]
+  },
+  {
+    id: 'Astrarion_Starlight_Dragon', tier: 'T5', name: '아스트라리온: 별빛과 잿빛의 고룡',
+    modelId: 'astrarion_dragon', dropTable: 'Drop_Astrarion_Boss', hp: 36000, partySize: 10, partyDps: 660,
+    color: '#38bdf8', accent: '#f59e0b', viewCenterY: 28, viewScale: 1.45, arenaScale: 0.56,
+    moveDesc: '이동: 사족 보행 + 비상 브레스 활공 | 날개폭: 14B', meta: '권장 8~12인 · HP 36,000 · 2페이즈 50%',
+    phase2At: 0.50, phase3At: null, summonName: '공허 수정 x4', moveStyle: 'dragon',
+    skills: [
+      { key: 'attack_1', name: '꼬리 휩쓸기 (Astrarion_Basic_TailSweep)', kind: '360° 견제', desc: '주위 반경 7B 26 피해 + 강한 넉백.' },
+      { key: 'skill_1', name: '성운의 브레스 (Astrarion_Nebula_Breath)', kind: '비상 브레스', desc: '공중 도약 후 직선/폭발 성운 화염 발사(32 피해 + 화상).' },
+      { key: 'skill_2', name: '유성우 낙하 (Astrarion_Starfall_Meteor)', kind: '다중 낙하 + 치유', desc: '4개 지점 유성 폭발(28 피해) 후 잔여 별빛으로 파티원 소량 치유.' },
+      { key: 'phase_shift', name: '2페이즈: 일식(Eclipse) 각성', kind: '50% 무적 기믹', desc: '공허 수정 4기 소환 + 고방어 저항 버프.' }
+    ],
+    drops: [
+      { id: 'Raid_Token_Purified', label: '정화의 성흔 주화', cat: '공용', min: 15, max: 22, chance: 1.0 },
+      { id: 'Astrarion_Starlight_Scale', label: '고룡의 별빛 비늘', cat: 'RPG 재료', min: 2, max: 5, chance: 1.0 },
+      { id: 'Dragon_Heart_Core', label: '고룡의 심장 코어', cat: 'RPG 유물', min: 1, max: 1, chance: 0.25 },
+      { id: 'Astrarion_Dragonslayer_Sword', label: '아스트라리온 성운 대검', cat: 'RPG 무기', min: 1, max: 1, chance: 0.14 },
+      { id: 'Starlight_Greenhouse_Glass', label: '별빛 온실 천장 유리', cat: '하우징/건축', min: 4, max: 8, chance: 0.70 },
+      { id: 'Nebula_Starcandy_Recipe', label: '성운 별사탕 비법 레시피', cat: '힐링/요리', min: 1, max: 1, chance: 0.35 },
+      { id: 'Baby_Starlight_Dragon_Egg', label: '아스트라리온 아기 용 알', cat: '탈것/펫', min: 1, max: 1, chance: 0.08 }
+    ]
+  },
+  {
+    id: 'Nova_Etheria_World_Boss', tier: 'T6', name: '노바-에테리아: 공허와 생명의 여신',
+    modelId: 'nova_etheria', dropTable: 'Drop_Nova_Etheria_Boss', hp: 58000, partySize: 14, partyDps: 980,
+    color: '#ec4899', accent: '#22c55e', viewCenterY: 44, viewScale: 1.75, arenaScale: 0.62,
+    moveDesc: '이동: 6날개 공중 호버링 + 별자리 워프 | 크기: 6.5B', meta: '최종 월드보스 10~20인 · HP 58,000 · 3페이즈(60%/25%)',
+    phase2At: 0.60, phase3At: 0.25, summonName: '생명의 성물 x2', moveStyle: 'seraph',
+    skills: [
+      { key: 'attack_1', name: '성좌의 창 (Nova_Basic_Lance)', kind: '원거리 창 투척', desc: '28 피해 고속 빛의 창 발사.' },
+      { key: 'skill_1', name: '이원성의 심판 (Nova_Judgment_Duality)', kind: '내부 치유 / 외부 폭발', desc: '2.1초 후 내측(8B)은 생명의 치유 +10, 외곽(8~18B)은 36 공허 폭발!' },
+      { key: 'skill_2', name: '성좌 궤도 포격 (Nova_Orbital_Constellation)', kind: '추적 궤도 레이저', desc: '무작위 3인의 위치에 하늘에서 궤도 광선 낙하(26 피해).' },
+      { key: 'phase_shift', name: '2/3페이즈: 천상 각성 & 초신성', kind: '60%/25% 기믹', desc: '생명의 성물 소환 + 보호막 시전 후 초신성 대폭발.' }
+    ],
+    drops: [
+      { id: 'Raid_Token_Purified', label: '정화의 성흔 주화', cat: '공용', min: 25, max: 40, chance: 1.0 },
+      { id: 'Mythic_Ascension_Stone', label: '신화 승급석', cat: 'RPG 강화', min: 1, max: 2, chance: 1.0 },
+      { id: 'Goddess_Harvest_Blessing_Seed', label: '생명의 여신 축복 씨앗 (전서버 버프)', cat: '힐링/서버버프', min: 1, max: 1, chance: 0.65 },
+      { id: 'Etheria_Transcendent_Seal', label: '에테리아의 초월 인장', cat: 'RPG 신화', min: 1, max: 1, chance: 0.16 },
+      { id: 'Etheria_Duality_Chest', label: '창세와 공허의 성물 선택 상자', cat: 'RPG 신화', min: 1, max: 1, chance: 0.12 },
+      { id: 'Etheria_Celestial_Wings', label: '에테리아 6익 천체 날개', cat: '치장/날개', min: 1, max: 1, chance: 0.06 },
+      { id: 'Goddess_Statue_Trophy', label: '노바-에테리아 여신상', cat: '하우징 트로피', min: 1, max: 1, chance: 0.30 }
+    ]
+  }
+];
+
+const ANIM_STATES = ['idle', 'walk', 'attack_1', 'skill_1', 'skill_2', 'phase_shift', 'death'];
+
+const state = {
+  bossIdx: 0, hp: 4500, phase: 1, time: 0, auto: false, dead: false,
+  animState: 'idle', animLocalTime: 0, animTimer: 0,
+  bossX: 340, bossY: 205, bossAngle: 0,
+  camYaw: -0.55, camPitch: 0.26, turntable: true, dragging: false, lastMouseX: 0, lastMouseY: 0,
+  players: [], zones: [], projectiles: [], summons: [], particles: [],
+  skillCooldown: 2.0, nextSkillFlip: 0
+};
+
+function currentBoss() { return BOSSES[state.bossIdx]; }
+
+// ---------- 3D Blockbench Math & Renderer ----------
+const DEG = Math.PI / 180;
+const CUBE_FACES = [
+  [4, 5, 6, 7], // +Z South
+  [1, 0, 3, 2], // -Z North
+  [5, 1, 2, 6], // +X East
+  [0, 4, 7, 3], // -X West
+  [3, 7, 6, 2], // +Y Top
+  [0, 1, 5, 4], // -Y Bottom
+];
+
+function rotVecXYZ(v, rxDeg, ryDeg, rzDeg) {
+  let x = v[0], y = v[1], z = v[2];
+  if (rxDeg) {
+    const a = rxDeg * DEG, c = Math.cos(a), s = Math.sin(a);
+    const ny = y * c - z * s, nz = y * s + z * c;
+    y = ny; z = nz;
+  }
+  if (ryDeg) {
+    const a = ryDeg * DEG, c = Math.cos(a), s = Math.sin(a);
+    const nx = x * c + z * s, nz = -x * s + z * c;
+    x = nx; z = nz;
+  }
+  if (rzDeg) {
+    const a = rzDeg * DEG, c = Math.cos(a), s = Math.sin(a);
+    const nx = x * c - y * s, ny = x * s + y * c;
+    x = nx; y = ny;
+  }
+  return [x, y, z];
+}
+
+function sampleTrack(kfs, ch, t) {
+  const list = kfs.filter(k => k.ch === ch).sort((a, b) => a.t - b.t);
+  if (!list.length) return [0, 0, 0];
+  if (t <= list[0].t) return list[0].v;
+  if (t >= list[list.length - 1].t) return list[list.length - 1].v;
+  for (let i = 0; i < list.length - 1; i++) {
+    const a = list[i], b = list[i + 1];
+    if (t >= a.t && t <= b.t) {
+      const u = (t - a.t) / Math.max(1e-5, b.t - a.t);
+      return [
+        a.v[0] + (b.v[0] - a.v[0]) * u,
+        a.v[1] + (b.v[1] - a.v[1]) * u,
+        a.v[2] + (b.v[2] - a.v[2]) * u,
+      ];
+    }
+  }
+  return list[0].v;
+}
+
+function parseRgb(str) {
+  const m = str.match(/\d+/g);
+  return m ? [Number(m[0]), Number(m[1]), Number(m[2])] : [180, 180, 180];
+}
+
+function collectModelFaces(modelId, animName, animTime, camYaw, camPitch, centerY, phase) {
+  const m = BB_MODELS[modelId];
+  const anim = m.anims[animName] || m.anims.idle;
+  const t = anim.loop === 'loop' ? (animTime % anim.len) : Math.min(anim.len, animTime);
+  const facesOut = [];
+
+  function applyChain(pt, chain) {
+    let p = pt;
+    for (let i = chain.length - 1; i >= 0; i--) {
+      const tr = chain[i];
+      p = [p[0] - tr.origin[0], p[1] - tr.origin[1], p[2] - tr.origin[2]];
+      p = rotVecXYZ(p, tr.rot[0], tr.rot[1], tr.rot[2]);
+      p = [p[0] + tr.origin[0] + tr.pos[0], p[1] + tr.origin[1] + tr.pos[1], p[2] + tr.origin[2] + tr.pos[2]];
+    }
+    return p;
+  }
+
+  function toCam(p) {
+    let v = [p[0], p[1] - centerY, p[2]];
+    // Orbit yaw around Y, pitch around X
+    const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
+    let x1 = v[0] * cy + v[2] * sy;
+    let z1 = -v[0] * sy + v[2] * cy;
+    let y1 = v[1];
+    const cp = Math.cos(camPitch), sp = Math.sin(camPitch);
+    let y2 = y1 * cp - z1 * sp;
+    let z2 = y1 * sp + z1 * cp;
+    return [x1, y2, z2];
+  }
+
+  function walkBone(node, chain) {
+    const kfs = anim.tracks[node.name] || [];
+    const aPos = sampleTrack(kfs, 'position', t);
+    const aRot = sampleTrack(kfs, 'rotation', t);
+    const nextChain = [...chain, {
+      origin: node.origin,
+      rot: [node.rotation[0] + aRot[0], node.rotation[1] + aRot[1], node.rotation[2] + aRot[2]],
+      pos: aPos
+    }];
+
+    node.cubes.forEach(c => {
+      const [x0, y0, z0] = c.from;
+      const [x1, y1, z1] = c.to;
+      const rawVerts = [
+        [x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0],
+        [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]
+      ];
+      const worldVerts = rawVerts.map(rv => {
+        let p = [rv[0] - c.origin[0], rv[1] - c.origin[1], rv[2] - c.origin[2]];
+        p = rotVecXYZ(p, c.rot[0], c.rot[1], c.rot[2]);
+        p = [p[0] + c.origin[0], p[1] + c.origin[1], p[2] + c.origin[2]];
+        return toCam(applyChain(p, nextChain));
+      });
+      const rgb = parseRgb(c.color);
+
+      CUBE_FACES.forEach(fIdx => {
+        const v0 = worldVerts[fIdx[0]], v1 = worldVerts[fIdx[1]], v2 = worldVerts[fIdx[2]], v3 = worldVerts[fIdx[3]];
+        const ux = v1[0] - v0[0], uy = v1[1] - v0[1], uz = v1[2] - v0[2];
+        const vx = v2[0] - v0[0], vy = v2[1] - v0[1], vz = v2[2] - v0[2];
+        const nx = uy * vz - uz * vy;
+        const ny = uz * vx - ux * vz;
+        const nz = ux * vy - uy * vx;
+        if (nz <= 0) return; // backface cull
+        const nLen = Math.hypot(nx, ny, nz) || 1;
+        const dotL = Math.max(0, (nx * 0.35 + ny * 0.72 + nz * 0.58) / nLen);
+        const shade = 0.52 + 0.48 * dotL;
+        const avgZ = (v0[2] + v1[2] + v2[2] + v3[2]) * 0.25;
+        let r = Math.min(255, Math.round(rgb[0] * shade));
+        let g = Math.min(255, Math.round(rgb[1] * shade));
+        let b = Math.min(255, Math.round(rgb[2] * shade));
+        if (phase >= 2) {
+          r = Math.min(255, r + 24);
+          b = Math.min(255, b + 16);
+        }
+        facesOut.push({
+          pts: [v0, v1, v2, v3],
+          z: avgZ,
+          fill: `rgb(${r},${g},${b})`
+        });
+      });
+    });
+
+    node.children.forEach(ch => walkBone(ch, nextChain));
+  }
+
+  walkBone(m.tree, []);
+  facesOut.sort((a, b) => a.z - b.z);
+  return facesOut;
+}
+
+function render3DModel(ctx, cx, cy, scale, modelId, animName, animTime, yaw, pitch, centerY, phase, outlineColor) {
+  const faces = collectModelFaces(modelId, animName, animTime, yaw, pitch, centerY, phase);
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 0.7;
+  faces.forEach(f => {
+    ctx.beginPath();
+    f.pts.forEach((p, i) => {
+      const persp = 1 + p[2] * 0.0022;
+      const sx = cx + p[0] * scale * persp;
+      const sy = cy - p[1] * scale * persp;
+      if (i === 0) ctx.moveTo(sx, sy);
+      else ctx.lineTo(sx, sy);
+    });
+    ctx.closePath();
+    ctx.fillStyle = f.fill;
+    ctx.fill();
+    ctx.strokeStyle = outlineColor || 'rgba(0,0,0,0.28)';
+    ctx.stroke();
+  });
+  ctx.restore();
+  return faces.length;
+}
+
+// ---------- Raid Simulation Logic ----------
+function initPlayers(b) {
+  const arr = [];
+  for (let i = 0; i < b.partySize; i++) {
+    const ang = (Math.PI * 2 * i) / b.partySize;
+    const isHealer = i % 3 === 2;
+    const dist = isHealer ? 132 : 88;
+    arr.push({
+      id: i, role: isHealer ? 'healer' : (i === 0 ? 'tank' : 'dps'),
+      x: 340 + Math.cos(ang) * dist, y: 205 + Math.sin(ang) * dist,
+      ang, baseDist: dist
+    });
+  }
+  state.players = arr;
+}
+
+function selectBoss(idx) {
+  state.bossIdx = idx;
+  resetSim();
+  renderTabs();
+  renderBossDetails();
+}
+
+function resetSim() {
+  const b = currentBoss();
+  state.hp = b.hp;
+  state.phase = 1;
+  state.time = 0;
+  state.auto = false;
+  state.dead = false;
+  state.animState = 'idle';
+  state.animLocalTime = 0;
+  state.animTimer = 0;
+  state.bossX = 340;
+  state.bossY = 205;
+  state.bossAngle = 0;
+  state.zones = [];
+  state.projectiles = [];
+  state.summons = [];
+  state.particles = [];
+  state.skillCooldown = 2.2;
+  state.nextSkillFlip = 0;
+  initPlayers(b);
+  document.getElementById('btnAuto').textContent = '▶ 자동 레이드 시작';
+  document.getElementById('combatLog').innerHTML = '';
+  addLog(`[시스템] ${b.name} 3D 모델 로드 완료 (mid=${b.modelId}.bbmodel)`, 'info');
+  updateHud();
+}
+
+function addLog(msg, type = 'normal') {
+  const logEl = document.getElementById('combatLog');
+  const row = document.createElement('div');
+  const tStr = state.time.toFixed(1).padStart(5, '0') + 's';
+  let color = 'text-[var(--foreground)]';
+  if (type === 'warn') color = 'text-[var(--warning)]';
+  if (type === 'phase') color = 'text-[var(--error)] font-semibold';
+  if (type === 'heal') color = 'text-[var(--success)]';
+  if (type === 'info') color = 'text-[var(--muted-foreground)]';
+  row.className = color;
+  row.textContent = `[${tStr}] ${msg}`;
+  logEl.prepend(row);
+  if (logEl.children.length > 50) logEl.removeChild(logEl.lastChild);
+}
+
+function setAnim(s, dur = 1.4) {
+  state.animState = s;
+  state.animLocalTime = 0;
+  state.animTimer = (s === 'idle' || s === 'walk' || s === 'death') ? 999 : dur;
+  document.getElementById('animStateBadge').textContent = `state: ${s}`;
+  renderAnimButtons();
+}
+
+function spawnParticles(x, y, color, count = 14) {
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = 25 + Math.random() * 80;
+    state.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.7, maxLife: 0.7, color });
+  }
+}
+
+function triggerAttack() {
+  if (state.dead) return;
+  const b = currentBoss();
+  setAnim('attack_1', 0.65);
+  const tgt = state.players[0] || { x: 420, y: 205 };
+  const ang = Math.atan2(tgt.y - state.bossY, tgt.x - state.bossX);
+  state.bossAngle = ang;
+  if (b.moveStyle === 'serpent' || b.moveStyle === 'float') {
+    state.bossX = Math.max(70, Math.min(610, state.bossX + Math.cos(ang) * 24));
+    state.bossY = Math.max(70, Math.min(340, state.bossY + Math.sin(ang) * 24));
+  }
+  state.zones.push({ kind: 'cone', x: state.bossX, y: state.bossY, angle: ang, radius: 75, life: 0.45, maxLife: 0.45, color: b.color });
+  spawnParticles(state.bossX + Math.cos(ang) * 40, state.bossY + Math.sin(ang) * 40, b.color, 10);
+  addLog(`${b.skills[0].name} -> state{s=attack_1}`);
+}
+
+function triggerSkill1() {
+  if (state.dead) return;
+  const b = currentBoss();
+  setAnim('skill_1', 1.5);
+  if (b.tier === 'T1') {
+    state.zones.push({ kind: 'ring', x: state.bossX, y: state.bossY, radius: 92, life: 1.6, maxLife: 1.6, color: '#ef4444', healRing: 135 });
+    addLog(`[실바니스] 타락한 포자 개화 전조! 외곽 정화 바람 -> state{s=skill_1}`, 'warn');
+  } else if (b.tier === 'T2') {
+    state.zones.push({ kind: 'ring', x: state.bossX, y: state.bossY, radius: 105, life: 1.5, maxLife: 1.5, color: '#06b6d4', pull: true });
+    addLog(`[카리브디스] 마엘스트롬 소용돌이 흡인! -> state{s=skill_1}`, 'warn');
+  } else if (b.tier === 'T3') {
+    state.zones.push({ kind: 'ring', x: state.bossX, y: state.bossY, radius: 115, life: 1.8, maxLife: 1.8, color: '#eab308' });
+    addLog(`[크로노스-IX] 시간 정지 역장 전개! -> state{s=skill_1}`, 'warn');
+  } else if (b.tier === 'T4') {
+    for (let i = 0; i < 3; i++) {
+      const a = (Math.PI * 2 * i) / 3 + state.time;
+      state.summons.push({ name: '뼈 기사', x: state.bossX + Math.cos(a) * 65, y: state.bossY + Math.sin(a) * 65, color: '#a855f7', life: 9 });
+    }
+    addLog(`[말라카르] 망자의 행진! 뼈 기사 3기 소환 -> state{s=skill_1}`, 'warn');
+  } else if (b.tier === 'T5') {
+    const tgt = state.players[0] || { x: 450, y: 205 };
+    const ang = Math.atan2(tgt.y - state.bossY, tgt.x - state.bossX);
+    state.bossAngle = ang;
+    state.zones.push({ kind: 'line', x: state.bossX, y: state.bossY, angle: ang, len: 240, life: 1.4, maxLife: 1.4, color: '#38bdf8' });
+    addLog(`[아스트라리온] 비상 후 성운의 브레스 조준! -> state{s=skill_1}`, 'warn');
+  } else {
+    state.zones.push({ kind: 'duality', x: state.bossX, y: state.bossY, innerR: 75, outerR: 165, life: 2.0, maxLife: 2.0 });
+    addLog(`[노바-에테리아] 이원성의 심판! 내측(치유)/외곽(폭발) -> state{s=skill_1}`, 'warn');
+  }
+}
+
+function triggerSkill2() {
+  if (state.dead) return;
+  const b = currentBoss();
+  setAnim('skill_2', 1.4);
+  if (b.tier === 'T1') {
+    const p = state.players[state.players.length - 1];
+    state.zones.push({ kind: 'ring', x: p.x, y: p.y, radius: 48, life: 1.3, maxLife: 1.3, color: '#a855f7' });
+    addLog(`[실바니스] 속박의 덩굴 감옥 -> state{s=skill_2}`, 'warn');
+  } else if (b.tier === 'T2') {
+    const p = state.players[0];
+    const ang = Math.atan2(p.y - state.bossY, p.x - state.bossX);
+    state.bossAngle = ang;
+    state.zones.push({ kind: 'line', x: state.bossX, y: state.bossY, angle: ang, len: 260, life: 1.4, maxLife: 1.4, color: '#ef4444' });
+    addLog(`[카리브디스] 고압 수압 브레스! -> state{s=skill_2}`, 'warn');
+  } else if (b.tier === 'T3') {
+    for (let i = 0; i < 8; i++) {
+      const a = (Math.PI * 2 * i) / 8;
+      state.projectiles.push({ x: state.bossX, y: state.bossY, vx: Math.cos(a) * 145, vy: Math.sin(a) * 145, color: '#eab308', life: 1.8 });
+    }
+    addLog(`[크로노스-IX] 8방향 톱니바퀴 일제 사격! -> state{s=skill_2}`, 'warn');
+  } else if (b.tier === 'T4') {
+    state.players.slice(0, 2).forEach(p => {
+      state.zones.push({ kind: 'ring', x: p.x, y: p.y, radius: 55, life: 1.8, maxLife: 1.8, color: '#ec4899' });
+    });
+    addLog(`[말라카르] 죽음의 낙인 2인 지정! -> state{s=skill_2}`, 'warn');
+  } else if (b.tier === 'T5') {
+    state.players.slice(0, 4).forEach(p => {
+      state.zones.push({ kind: 'ring', x: p.x, y: p.y, radius: 46, life: 1.5, maxLife: 1.5, color: '#f59e0b', healRing: 55 });
+    });
+    addLog(`[아스트라리온] 유성우 낙하! 별빛 잔여 치유 -> state{s=skill_2}`, 'heal');
+  } else {
+    state.players.slice(0, 3).forEach(p => {
+      state.zones.push({ kind: 'ring', x: p.x, y: p.y, radius: 42, life: 1.2, maxLife: 1.2, color: '#38bdf8' });
+    });
+    addLog(`[노바-에테리아] 성좌 궤도 포격 3지점 추적! -> state{s=skill_2}`, 'warn');
+  }
+}
+
+function triggerPhaseShift(targetPhase = null) {
+  if (state.dead) return;
+  const b = currentBoss();
+  state.phase = targetPhase || (b.phase3At && state.phase === 2 ? 3 : 2);
+  setAnim('phase_shift', 1.8);
+  spawnParticles(state.bossX, state.bossY, b.accent, 28);
+  if (b.tier === 'T1') {
+    state.summons.push({ name: '생명의 핵', x: state.bossX + 75, y: state.bossY, color: '#22c55e', life: 12 });
+  } else if (b.tier === 'T2') {
+    for (let i = 0; i < 3; i++) state.summons.push({ name: '심연의 아귀', x: state.bossX + (i - 1) * 55, y: state.bossY + 60, color: '#06b6d4', life: 10 });
+  } else if (b.tier === 'T3') {
+    const p = state.players[0];
+    state.bossX = p.x - 24; state.bossY = p.y;
+    state.zones.push({ kind: 'ring', x: state.bossX, y: state.bossY, radius: 75, life: 0.7, maxLife: 0.7, color: '#38bdf8' });
+  } else if (b.tier === 'T4') {
+    for (let i = 0; i < 12; i++) {
+      const a = (Math.PI * 2 * i) / 12;
+      state.projectiles.push({ x: state.bossX, y: state.bossY, vx: Math.cos(a) * 130, vy: Math.sin(a) * 130, color: '#2dd4bf', life: 1.8 });
+    }
+  } else if (b.tier === 'T5') {
+    for (let i = 0; i < 4; i++) {
+      const a = (Math.PI * 2 * i) / 4;
+      state.summons.push({ name: '공허 수정', x: 340 + Math.cos(a) * 110, y: 205 + Math.sin(a) * 110, color: '#a855f7', life: 12 });
+    }
+  } else {
+    for (let i = 0; i < 2; i++) {
+      state.summons.push({ name: '생명의 성물', x: 340 + (i === 0 ? -95 : 95), y: 205, color: '#22c55e', life: 12 });
+    }
+  }
+  addLog(`[페이즈 전환 -> Phase ${state.phase}] ${b.skills[3].name} (${b.summonName})`, 'phase');
+  updateHud();
+}
+
+function dealPartyDamage(amount) {
+  if (state.dead) return;
+  const b = currentBoss();
+  state.hp = Math.max(0, state.hp - amount);
+  if (state.phase === 1 && state.hp <= b.hp * b.phase2At && state.hp > 0) {
+    triggerPhaseShift(2);
+  } else if (b.phase3At && state.phase === 2 && state.hp <= b.hp * b.phase3At && state.hp > 0) {
+    triggerPhaseShift(3);
+  }
+  if (state.hp <= 0) killBoss();
+  updateHud();
+}
+
+function killBoss() {
+  if (state.dead) return;
+  const b = currentBoss();
+  state.hp = 0;
+  state.dead = true;
+  state.auto = false;
+  document.getElementById('btnAuto').textContent = '▶ 자동 레이드 시작';
+  setAnim('death', 999);
+  spawnParticles(state.bossX, state.bossY, '#facc15', 36);
+  addLog(`[토벌 성공!] ${b.name} 처치 완료 -> state{s=death} & ${b.dropTable} 정산!`, 'heal');
+  rollDropsOnce();
+  updateHud();
+}
+
+function rollDropsOnce() {
+  const b = currentBoss();
+  const got = [];
+  b.drops.forEach(d => {
+    if (Math.random() <= d.chance) {
+      const qty = d.min === d.max ? d.min : d.min + Math.floor(Math.random() * (d.max - d.min + 1));
+      got.push(`${d.label} x${qty} [${d.cat}]`);
+    }
+  });
+  document.getElementById('dropResult').innerHTML = got.map(g => `<div class="text-[var(--success)]">• ${g}</div>`).join('');
+}
+
+function rollDropsTen() {
+  const b = currentBoss();
+  const counts = {};
+  for (let r = 0; r < 10; r++) {
+    b.drops.forEach(d => {
+      if (Math.random() <= d.chance) {
+        const qty = d.min === d.max ? d.min : d.min + Math.floor(Math.random() * (d.max - d.min + 1));
+        counts[d.label] = (counts[d.label] || 0) + qty;
+      }
+    });
+  }
+  document.getElementById('dropResult').innerHTML =
+    `<div class="text-[var(--muted-foreground)] mb-1">10회 토벌 누적 획득량:</div>` +
+    Object.entries(counts).map(([k, v]) => `<div>• ${k}: <strong>${v}개</strong></div>`).join('');
+}
+
+function updateHud() {
+  const b = currentBoss();
+  const pct = Math.max(0, (state.hp / b.hp) * 100);
+  document.getElementById('bossBadge').textContent = b.tier;
+  document.getElementById('bossTitle').textContent = b.name;
+  document.getElementById('phaseBadge').textContent = state.dead ? 'DEFEATED' : `Phase ${state.phase}`;
+  document.getElementById('hpText').textContent = `${state.hp.toLocaleString()} / ${b.hp.toLocaleString()}`;
+  document.getElementById('timerText').textContent = `${state.time.toFixed(1)}s`;
+  const bar = document.getElementById('hpBar');
+  bar.style.width = `${pct}%`;
+  bar.style.background = state.phase >= 2 ? 'var(--error)' : b.color;
+  document.getElementById('bossMeta').textContent = b.meta;
+  document.getElementById('bossMoveDesc').textContent = b.moveDesc;
+}
+
+function renderTabs() {
+  const nav = document.getElementById('bossTabs');
+  nav.innerHTML = BOSSES.map((b, i) => {
+    const active = i === state.bossIdx;
+    return `<button onclick="selectBoss(${i})" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+      active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+             : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+    }">${b.tier} · ${b.name.split(':')[0]}</button>`;
+  }).join('');
+}
+
+function renderAnimButtons() {
+  const el = document.getElementById('animButtons');
+  el.innerHTML = ANIM_STATES.map(s => {
+    const active = state.animState === s;
+    return `<button onclick="setAnim('${s}', 2.0)" class="px-2 py-1 rounded text-xs font-mono border cursor-pointer ${
+      active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+             : 'border-[var(--border)] hover:bg-[var(--secondary)]'
+    }">${s}</button>`;
+  }).join('');
+}
+
+function countTreeCubes(node) {
+  return node.cubes.length + node.children.reduce((acc, c) => acc + countTreeCubes(c), 0);
+}
+
+function renderBossDetails() {
+  const b = currentBoss();
+  document.getElementById('modelIdText').textContent = `mid=${b.modelId}.bbmodel`;
+  document.getElementById('cubeStatsText').textContent = `큐브 ${countTreeCubes(BB_MODELS[b.modelId].tree)}개`;
+  document.getElementById('dropTableId').textContent = `${b.dropTable} (${b.drops.length}종 테이블)`;
+  document.getElementById('skillCards').innerHTML = b.skills.map(s => `
+    <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-bold">${s.name}</span>
+        <span class="px-1.5 py-0.5 rounded text-xs font-mono bg-[var(--secondary)] text-[var(--secondary-foreground)]">${s.kind}</span>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)] mt-1">${s.desc}</p>
+    </div>
+  `).join('');
+  document.getElementById('dropProbList').innerHTML = b.drops.map(d => `
+    <div class="p-2 rounded border border-[var(--border)] flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="font-semibold truncate">${d.label}</div>
+        <div class="text-[var(--muted-foreground)]">${d.cat} · ${d.min === d.max ? d.min : `${d.min}~${d.max}`}개</div>
+      </div>
+      <span class="font-mono font-bold">${Math.round(d.chance * 100)}%</span>
+    </div>
+  `).join('');
+  document.getElementById('dropResult').innerHTML = `<div class="text-[var(--muted-foreground)]">버튼을 눌러 드랍 결과를 테스트하세요.</div>`;
+  renderAnimButtons();
+}
+
+function getThemeColors() {
+  const cs = getComputedStyle(document.documentElement);
+  return {
+    bg: cs.getPropertyValue('--background').trim() || '#111827',
+    card: cs.getPropertyValue('--card').trim() || '#1f2937',
+    border: cs.getPropertyValue('--border').trim() || '#374151',
+    fg: cs.getPropertyValue('--foreground').trim() || '#f9fafb',
+    muted: cs.getPropertyValue('--muted-foreground').trim() || '#9ca3af',
+    success: cs.getPropertyValue('--success').trim() || '#22c55e',
+    error: cs.getPropertyValue('--error').trim() || '#ef4444'
+  };
+}
+
+let lastTs = performance.now();
+function step(ts) {
+  const dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  const b = currentBoss();
+  state.animLocalTime += dt;
+  if (state.turntable && !state.dragging) {
+    state.camYaw += dt * 0.55;
+  }
+
+  if (!state.dead && state.auto) {
+    state.time += dt;
+    if (state.animState === 'idle') setAnim('walk');
+    const speedMul = state.phase >= 2 ? 1.45 : 1.0;
+    const prevX = state.bossX, prevY = state.bossY;
+    if (b.moveStyle === 'serpent') {
+      state.bossX = 340 + Math.cos(state.time * 1.1 * speedMul) * 115;
+      state.bossY = 205 + Math.sin(state.time * 2.2 * speedMul) * 65;
+    } else if (b.moveStyle === 'dragon' || b.moveStyle === 'seraph') {
+      state.bossX = 340 + Math.cos(state.time * 0.8 * speedMul) * 90;
+      state.bossY = 205 + Math.sin(state.time * 0.8 * speedMul) * 55;
+    } else {
+      state.bossX = 340 + Math.cos(state.time * 0.65 * speedMul) * 60;
+      state.bossY = 205 + Math.sin(state.time * 0.9 * speedMul) * 35;
+    }
+    if (Math.hypot(state.bossX - prevX, state.bossY - prevY) > 0.1) {
+      state.bossAngle = Math.atan2(state.bossY - prevY, state.bossX - prevX);
+    }
+    dealPartyDamage(Math.round(b.partyDps * dt));
+    state.skillCooldown -= dt;
+    if (state.skillCooldown <= 0 && !state.dead) {
+      const roll = state.nextSkillFlip % 3;
+      if (roll === 0) triggerAttack();
+      else if (roll === 1) triggerSkill1();
+      else triggerSkill2();
+      state.nextSkillFlip++;
+      state.skillCooldown = state.phase >= 2 ? 2.1 : 2.9;
+    }
+    updateHud();
+  }
+
+  state.players.forEach(p => {
+    p.ang += dt * (p.role === 'healer' ? 0.35 : 0.65);
+    const tx = state.bossX + Math.cos(p.ang) * p.baseDist;
+    const ty = state.bossY + Math.sin(p.ang) * p.baseDist;
+    p.x += (Math.max(24, Math.min(656, tx)) - p.x) * dt * 2.2;
+    p.y += (Math.max(24, Math.min(386, ty)) - p.y) * dt * 2.2;
+  });
+
+  if (state.animTimer < 900) {
+    state.animTimer -= dt;
+    if (state.animTimer <= 0 && !state.dead) setAnim(state.auto ? 'walk' : 'idle');
+  }
+  state.zones = state.zones.filter(z => {
+    z.life -= dt;
+    if (z.pull) state.players.forEach(p => { p.x += (state.bossX - p.x) * dt * 1.4; p.y += (state.bossY - p.y) * dt * 1.4; });
+    if (z.life <= 0) { spawnParticles(z.x, z.y, z.color || b.color, 12); return false; }
+    return true;
+  });
+  state.projectiles = state.projectiles.filter(pr => { pr.x += pr.vx * dt; pr.y += pr.vy * dt; pr.life -= dt; return pr.life > 0; });
+  state.summons = state.summons.filter(su => { su.life -= dt; return su.life > 0; });
+  state.particles = state.particles.filter(pt => { pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt; return pt.life > 0; });
+
+  drawArena(ts / 1000);
+  drawModelPreview();
+  requestAnimationFrame(step);
+}
+
+function drawArena(now) {
+  const canvas = document.getElementById('arenaCanvas');
+  const ctx = canvas.getContext('2d');
+  const th = getThemeColors();
+  const b = currentBoss();
+  ctx.fillStyle = th.bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.strokeStyle = th.border;
+  ctx.lineWidth = 1;
+  ctx.globalAlpha = 0.35;
+  for (let x = 40; x < canvas.width; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+  for (let y = 40; y < canvas.height; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+
+  state.zones.forEach(z => {
+    const prog = 1 - z.life / z.maxLife;
+    ctx.save();
+    if (z.kind === 'ring') {
+      ctx.strokeStyle = z.color; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(z.x, z.y, z.radius, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = z.color; ctx.globalAlpha = 0.18;
+      ctx.beginPath(); ctx.arc(z.x, z.y, z.radius * prog, 0, Math.PI * 2); ctx.fill();
+      if (z.healRing) {
+        ctx.globalAlpha = 0.55; ctx.strokeStyle = th.success; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.arc(z.x, z.y, z.healRing, 0, Math.PI * 2); ctx.stroke();
+      }
+    } else if (z.kind === 'duality') {
+      ctx.fillStyle = th.success; ctx.globalAlpha = 0.16;
+      ctx.beginPath(); ctx.arc(z.x, z.y, z.innerR, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#a855f7'; ctx.globalAlpha = 0.7; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(z.x, z.y, z.outerR, 0, Math.PI * 2); ctx.stroke();
+    } else if (z.kind === 'cone') {
+      ctx.fillStyle = z.color; ctx.globalAlpha = 0.32;
+      ctx.beginPath(); ctx.moveTo(z.x, z.y);
+      ctx.arc(z.x, z.y, z.radius, z.angle - 0.8, z.angle + 0.8);
+      ctx.closePath(); ctx.fill();
+    } else if (z.kind === 'line') {
+      ctx.translate(z.x, z.y); ctx.rotate(z.angle);
+      ctx.fillStyle = z.color; ctx.globalAlpha = 0.25 + prog * 0.45;
+      ctx.fillRect(0, -14, z.len, 28);
+    }
+    ctx.restore();
+  });
+
+  state.summons.forEach(s => {
+    ctx.fillStyle = s.color;
+    ctx.beginPath(); ctx.arc(s.x, s.y, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = th.fg; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(s.name, s.x, s.y - 12);
+  });
+
+  state.projectiles.forEach(pr => {
+    ctx.fillStyle = pr.color;
+    ctx.beginPath(); ctx.arc(pr.x, pr.y, 5, 0, Math.PI * 2); ctx.fill();
+  });
+
+  state.players.forEach(p => {
+    ctx.fillStyle = p.role === 'healer' ? th.success : (p.role === 'tank' ? '#f59e0b' : '#60a5fa');
+    ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.fill();
+  });
+
+  state.particles.forEach(pt => {
+    ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+    ctx.fillStyle = pt.color; ctx.fillRect(pt.x - 2, pt.y - 2, 4, 4);
+  });
+  ctx.globalAlpha = 1;
+
+  // Ground shadow + 3D Boss Model on Arena!
+  ctx.fillStyle = 'rgba(0,0,0,0.28)';
+  ctx.beginPath(); ctx.ellipse(state.bossX, state.bossY + 12, 24, 10, 0, 0, Math.PI * 2); ctx.fill();
+  const arenaYaw = -state.bossAngle + Math.PI / 2;
+  render3DModel(ctx, state.bossX, state.bossY - 6, b.arenaScale, b.modelId, state.animState, state.animLocalTime, arenaYaw, 0.55, b.viewCenterY, state.phase, 'rgba(0,0,0,0.3)');
+  ctx.fillStyle = th.fg; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(`${b.tier} ${b.name.split(':')[0]}`, state.bossX, state.bossY - 46);
+}
+
+function drawModelPreview() {
+  const canvas = document.getElementById('modelCanvas');
+  const ctx = canvas.getContext('2d');
+  const th = getThemeColors();
+  const b = currentBoss();
+  ctx.fillStyle = th.bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Subtle floor grid disc
+  ctx.strokeStyle = th.border;
+  ctx.lineWidth = 1;
+  ctx.globalAlpha = 0.45;
+  ctx.beginPath(); ctx.ellipse(220, 204, 92, 22, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(220, 204, 52, 12, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  render3DModel(ctx, 220, 126, b.viewScale, b.modelId, state.animState, state.animLocalTime, state.camYaw, state.camPitch, b.viewCenterY, state.phase, 'rgba(0,0,0,0.26)');
+}
+
+// Orbit drag on 3D preview canvas
+const mCanvas = document.getElementById('modelCanvas');
+mCanvas.addEventListener('pointerdown', e => {
+  state.dragging = true;
+  state.lastMouseX = e.clientX;
+  state.lastMouseY = e.clientY;
+  mCanvas.setPointerCapture(e.pointerId);
+});
+mCanvas.addEventListener('pointermove', e => {
+  if (!state.dragging) return;
+  const dx = e.clientX - state.lastMouseX;
+  const dy = e.clientY - state.lastMouseY;
+  state.lastMouseX = e.clientX;
+  state.lastMouseY = e.clientY;
+  state.camYaw += dx * 0.012;
+  state.camPitch = Math.max(-0.6, Math.min(1.15, state.camPitch + dy * 0.01));
+});
+mCanvas.addEventListener('pointerup', () => { state.dragging = false; });
+
+document.getElementById('btnTurntable').addEventListener('click', () => {
+  state.turntable = !state.turntable;
+  document.getElementById('btnTurntable').classList.toggle('bg-[var(--primary)]', state.turntable);
+  document.getElementById('btnTurntable').classList.toggle('text-[var(--primary-foreground)]', state.turntable);
+});
+document.getElementById('btnCamReset').addEventListener('click', () => {
+  state.camYaw = 0; state.camPitch = 0.22;
+});
+
+document.getElementById('btnAuto').addEventListener('click', () => {
+  if (state.dead) resetSim();
+  state.auto = !state.auto;
+  document.getElementById('btnAuto').textContent = state.auto ? '⏸ 일시정지' : '▶ 자동 레이드 시작';
+  setAnim(state.auto ? 'walk' : 'idle');
+});
+document.getElementById('btnDps').addEventListener('click', () => dealPartyDamage(Math.round(currentBoss().hp * 0.14)));
+document.getElementById('btnReset').addEventListener('click', resetSim);
+document.getElementById('btnAtk').addEventListener('click', triggerAttack);
+document.getElementById('btnSk1').addEventListener('click', triggerSkill1);
+document.getElementById('btnSk2').addEventListener('click', triggerSkill2);
+document.getElementById('btnPhase').addEventListener('click', () => triggerPhaseShift());
+document.getElementById('btnKill').addEventListener('click', killBoss);
+document.getElementById('btnRoll1').addEventListener('click', rollDropsOnce);
+document.getElementById('btnRoll10').addEventListener('click', rollDropsTen);
+document.getElementById('btnClearLog').addEventListener('click', () => { document.getElementById('combatLog').innerHTML = ''; });
+
+window.addEventListener('themechange', () => {
+  drawArena(performance.now() / 1000);
+  drawModelPreview();
+});
+
+selectBoss(0);
+requestAnimationFrame(step);
+</script>
+</body>
+</html>

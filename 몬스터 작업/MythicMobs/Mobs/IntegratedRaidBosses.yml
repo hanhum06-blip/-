@@ -1,0 +1,309 @@
+# ==============================================================================
+# RPG + 힐링 서버 통합 레이드 보스 6종 + 기믹 소환수 (MythicMobs Mobs)
+# 경로: plugins/MythicMobs/Mobs/IntegratedRaidBosses.yml
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# T1. 실바니스: 타락한 세계수의 수호정령 (권장 2~4인)
+# ------------------------------------------------------------------------------
+Sylvanis_Corrupted_Spirit:
+  Type: IRON_GOLEM
+  Display: '&2[T1 통합 레이드] &a타락한 세계수의 수호정령 실바니스'
+  Health: 4500
+  Damage: 12
+  Armor: 6
+  BossBar:
+    Enabled: true
+    Title: '&2[T1] &a수호정령 실바니스 &7| &c<caster.hp>/<caster.mhp>'
+    Range: 48
+    Color: GREEN
+    Style: SEGMENTED_10
+  Options:
+    MovementSpeed: 0.28
+    KnockbackResistance: 0.85
+    FollowRange: 40
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Silent: true
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - lookatplayers
+    - randomstroll
+  AITargetSelectors:
+    - clear
+    - players
+  Drops:
+    - Drop_Sylvanis_Boss
+  Skills:
+    - model{mid=sylvanis_spirit;n=true;step=1.0;hitbox=true} @self ~onSpawn
+    - setstance{stance=phase1} @self ~onSpawn
+    - skill{s=Sylvanis_Basic_VineLash} @target ~onAttack
+    - skill{s=Sylvanis_Vine_Dash} @target ~onTimer:100
+    - skill{s=Sylvanis_Spore_Bloom} @self ~onTimer:280
+    - skill{s=Sylvanis_Root_Prison} @self ~onTimer:320
+    - skill{s=Sylvanis_Phase2_Awaken} @self ~onDamaged
+    - skill{s=Sylvanis_Thorn_Volley} @self ~onTimer:220
+    - state{mid=sylvanis_spirit;s=death;li=2;lo=0} @self ~onDeath
+
+Sylvanis_Life_Core:
+  Type: ALLAY
+  Display: '&a[정화 기믹] &f생명의 핵'
+  Health: 350
+  Damage: 0
+  Options:
+    MovementSpeed: 0.0
+    KnockbackResistance: 1.0
+    PreventOtherDrops: true
+    Silent: true
+  AIGoalSelectors:
+    - clear
+  Skills:
+    - skill{s=Sylvanis_LifeCore_Pulse} @self ~onTimer:40
+    - skill{s=Sylvanis_LifeCore_Broken} @self ~onDeath
+
+# ------------------------------------------------------------------------------
+# T2. 카리브디스: 심연의 포식 레비아탄 (권장 4~6인)
+# ------------------------------------------------------------------------------
+Charybdis_Abyss_Leviathan:
+  Type: RAVAGER
+  Display: '&3[T2 통합 레이드] &b심연의 포식 레비아탄 카리브디스'
+  Health: 9500
+  Damage: 16
+  Armor: 8
+  BossBar:
+    Enabled: true
+    Title: '&3[T2] &b심연의 레비아탄 카리브디스 &7| &c<caster.hp>/<caster.mhp>'
+    Range: 52
+    Color: BLUE
+    Style: SEGMENTED_10
+  Options:
+    MovementSpeed: 0.32
+    KnockbackResistance: 0.90
+    FollowRange: 44
+    PreventOtherDrops: true
+    Silent: true
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - lookatplayers
+  AITargetSelectors:
+    - clear
+    - players
+  Drops:
+    - Drop_Charybdis_Boss
+  Skills:
+    - model{mid=charybdis_leviathan;n=true;step=1.2;hitbox=true} @self ~onSpawn
+    - setstance{stance=phase1} @self ~onSpawn
+    - skill{s=Charybdis_Basic_Bite} @target ~onAttack
+    - skill{s=Charybdis_Maelstrom_Vortex} @self ~onTimer:320
+    - skill{s=Charybdis_Abyss_Beam} @target ~onTimer:300
+    - skill{s=Charybdis_Phase2_Frenzy} @self ~onDamaged
+    - state{mid=charybdis_leviathan;s=death;li=2;lo=0} @self ~onDeath
+
+Charybdis_Abyss_Maw:
+  Type: DROWNED
+  Display: '&3[소환수] &b심연의 아귀'
+  Health: 450
+  Damage: 9
+  Options:
+    MovementSpeed: 0.34
+    PreventOtherDrops: true
+
+# ------------------------------------------------------------------------------
+# T3. 크로노스-IX: 태엽장치 심판관 (권장 5~8인)
+# ------------------------------------------------------------------------------
+Chronos_Clockwork_Titan:
+  Type: IRON_GOLEM
+  Display: '&6[T3 통합 레이드] &e태엽장치 심판관 크로노스-IX'
+  Health: 16000
+  Damage: 20
+  Armor: 12
+  BossBar:
+    Enabled: true
+    Title: '&6[T3] &e태엽 심판관 크로노스-IX &7| &c<caster.hp>/<caster.mhp>'
+    Range: 54
+    Color: YELLOW
+    Style: SEGMENTED_12
+  Options:
+    MovementSpeed: 0.25
+    KnockbackResistance: 1.0
+    FollowRange: 48
+    PreventOtherDrops: true
+    Silent: true
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - lookatplayers
+  AITargetSelectors:
+    - clear
+    - players
+  Drops:
+    - Drop_Chronos_Boss
+  Skills:
+    - model{mid=chronos_titan;n=true;step=1.0;hitbox=true} @self ~onSpawn
+    - setstance{stance=phase1} @self ~onSpawn
+    - skill{s=Chronos_Basic_Cleave} @target ~onAttack
+    - skill{s=Chronos_Chrono_Stasis} @self ~onTimer:360
+    - skill{s=Chronos_Gear_Barrage} @self ~onTimer:280
+    - skill{s=Chronos_Phase2_Overclock} @self ~onDamaged
+    - skill{s=Chronos_Time_Leap} @self ~onTimer:260
+    - state{mid=chronos_titan;s=death;li=2;lo=0} @self ~onDeath
+
+# ------------------------------------------------------------------------------
+# T4. 말라카르: 영원한 밤의 죽음의 왕 (권장 6~10인)
+# ------------------------------------------------------------------------------
+Malakar_Death_King:
+  Type: WITHER_SKELETON
+  Display: '&5[T4 통합 레이드] &d영원한 밤의 죽음의 왕 말라카르'
+  Health: 24000
+  Damage: 23
+  Armor: 10
+  BossBar:
+    Enabled: true
+    Title: '&5[T4] &d죽음의 왕 말라카르 &7| &c<caster.hp>/<caster.mhp>'
+    Range: 56
+    Color: PURPLE
+    Style: SEGMENTED_12
+  Options:
+    MovementSpeed: 0.30
+    KnockbackResistance: 0.95
+    FollowRange: 50
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Silent: true
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - lookatplayers
+  AITargetSelectors:
+    - clear
+    - players
+  Drops:
+    - Drop_Malakar_Boss
+  Skills:
+    - model{mid=malakar_deathking;n=true;step=1.0;hitbox=true} @self ~onSpawn
+    - setstance{stance=phase1} @self ~onSpawn
+    - skill{s=Malakar_Basic_Reap} @target ~onAttack
+    - skill{s=Malakar_Mark_Of_Doom} @self ~onTimer:340
+    - skill{s=Malakar_Undead_March} @self ~onTimer:480
+    - skill{s=Malakar_Phase2_Lich} @self ~onDamaged
+    - state{mid=malakar_deathking;s=death;li=2;lo=0} @self ~onDeath
+
+Malakar_Bone_Knight:
+  Type: WITHER_SKELETON
+  Display: '&5[근위병] &7망자의 뼈 기사'
+  Health: 850
+  Damage: 12
+  Armor: 6
+  Options:
+    MovementSpeed: 0.31
+    PreventOtherDrops: true
+    PreventSunburn: true
+
+# ------------------------------------------------------------------------------
+# T5. 아스트라리온: 별빛과 잿빛의 고룡 (권장 8~12인)
+# ------------------------------------------------------------------------------
+Astrarion_Starlight_Dragon:
+  Type: RAVAGER
+  Display: '&b[T5 통합 레이드] &f별빛과 잿빛의 고룡 아스트라리온'
+  Health: 36000
+  Damage: 26
+  Armor: 14
+  BossBar:
+    Enabled: true
+    Title: '&b[T5] &f고룡 아스트라리온 &7| &c<caster.hp>/<caster.mhp>'
+    Range: 64
+    Color: WHITE
+    Style: SEGMENTED_20
+  Options:
+    MovementSpeed: 0.31
+    KnockbackResistance: 1.0
+    FollowRange: 56
+    PreventOtherDrops: true
+    Silent: true
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - lookatplayers
+  AITargetSelectors:
+    - clear
+    - players
+  Drops:
+    - Drop_Astrarion_Boss
+  Skills:
+    - model{mid=astrarion_dragon;n=true;step=1.5;hitbox=true} @self ~onSpawn
+    - setstance{stance=phase1} @self ~onSpawn
+    - skill{s=Astrarion_Basic_TailSweep} @target ~onAttack
+    - skill{s=Astrarion_Nebula_Breath} @target ~onTimer:320
+    - skill{s=Astrarion_Starfall_Meteor} @self ~onTimer:360
+    - skill{s=Astrarion_Phase2_Eclipse} @self ~onDamaged
+    - state{mid=astrarion_dragon;s=death;li=2;lo=0} @self ~onDeath
+
+Astrarion_Void_Crystal:
+  Type: SHULKER
+  Display: '&5[일식 기믹] &d공허의 수정'
+  Health: 750
+  Damage: 0
+  Options:
+    MovementSpeed: 0.0
+    KnockbackResistance: 1.0
+    PreventOtherDrops: true
+    Silent: true
+  Skills:
+    - particles{p=witch;amount=10;hS=0.5;vS=0.8} @self ~onTimer:20
+
+# ------------------------------------------------------------------------------
+# T6. 노바-에테리아: 공허와 생명의 여신 (최종 월드 보스 / 권장 10~20인)
+# ------------------------------------------------------------------------------
+Nova_Etheria_World_Boss:
+  Type: WITHER_SKELETON
+  Display: '&d[T6 최종 통합 월드보스] &e공허와 생명의 여신 노바-에테리아'
+  Health: 58000
+  Damage: 30
+  Armor: 16
+  BossBar:
+    Enabled: true
+    Title: '&d[T6 최종] &e여신 노바-에테리아 &7| &c<caster.hp>/<caster.mhp>'
+    Range: 72
+    Color: PINK
+    Style: SEGMENTED_20
+  Options:
+    MovementSpeed: 0.33
+    KnockbackResistance: 1.0
+    FollowRange: 64
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Silent: true
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - lookatplayers
+  AITargetSelectors:
+    - clear
+    - players
+  Drops:
+    - Drop_Nova_Etheria_Boss
+  Skills:
+    - model{mid=nova_etheria;n=true;step=1.4;hitbox=true} @self ~onSpawn
+    - setstance{stance=phase1} @self ~onSpawn
+    - skill{s=Nova_Basic_Lance} @target ~onAttack
+    - skill{s=Nova_Judgment_Duality} @self ~onTimer:380
+    - skill{s=Nova_Orbital_Constellation} @self ~onTimer:300
+    - skill{s=Nova_Phase2_Ascension} @self ~onDamaged
+    - skill{s=Nova_Phase3_Supernova} @self ~onDamaged
+    - state{mid=nova_etheria;s=death;li=2;lo=0} @self ~onDeath
+
+Nova_Life_Relic:
+  Type: ALLAY
+  Display: '&a[최종 기믹] &e생명의 성물'
+  Health: 500
+  Damage: 0
+  Options:
+    MovementSpeed: 0.0
+    KnockbackResistance: 1.0
+    PreventOtherDrops: true
+    Silent: true
+  Skills:
+    - heal{a=8} @PlayersInRadius{r=8} ~onTimer:40
+    - particles{p=totem_of_undying;amount=12;hS=1;vS=1} @self ~onTimer:20

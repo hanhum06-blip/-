@@ -1,0 +1,93 @@
+# ==============================================================================
+# RPG + 힐링 서버 통합 레이드 드랍 테이블 (MythicMobs DropTables)
+# 경로: plugins/MythicMobs/DropTables/IntegratedRaidDrops.yml
+# ==============================================================================
+
+# T1. 실바니스 드랍 테이블
+Drop_Sylvanis_Boss:
+  TotalItems: 4
+  MinItems: 3
+  MaxItems: 6
+  Drops:
+    - Raid_Token_Purified 3-6 1.0
+    - Sylvanis_Heart_Material 1-2 1.0
+    - Golden_Mandragora_Seed 1-3 0.75
+    - WorldTree_Fertilizer 2-5 0.85
+    - Sylvanis_Thorn_Staff 1 0.18
+    - Sylvanis_Spirit_Ring 1 0.25
+    - WorldTree_Bonsai_Trophy 1 0.30
+    - exp 600 1.0
+
+# T2. 카리브디스 드랍 테이블
+Drop_Charybdis_Boss:
+  TotalItems: 4
+  MinItems: 3
+  MaxItems: 6
+  Drops:
+    - Raid_Token_Purified 5-9 1.0
+    - Charybdis_Scale_Material 2-4 1.0
+    - Abyss_Flow_Stone 1-2 0.70
+    - Abyssal_Pearl_Sashimi 2-4 0.85
+    - Golden_Fishing_Reel 1 0.22
+    - Charybdis_Fang_Dagger 1 0.18
+    - Mini_Leviathan_Aquarium 1 0.25
+    - exp 1100 1.0
+
+# T3. 크로노스-IX 드랍 테이블
+Drop_Chronos_Boss:
+  TotalItems: 5
+  MinItems: 3
+  MaxItems: 7
+  Drops:
+    - Raid_Token_Purified 8-12 1.0
+    - Chronos_Overclock_Core 1-2 1.0
+    - Chronos_Hourglass_Relic 1 0.22
+    - Chronos_Hand_Greatsword 1 0.16
+    - Auto_Harvest_Scarecrow_BP 1 0.35
+    - Eternal_Music_Box 1 0.28
+    - exp 1800 1.0
+
+# T4. 말라카르 드랍 테이블
+Drop_Malakar_Boss:
+  TotalItems: 5
+  MinItems: 4
+  MaxItems: 7
+  Drops:
+    - Raid_Token_Purified 10-16 1.0
+    - Malakar_Broken_Crown 1 0.80
+    - Immortal_Soul_Tea_Leaf 2-4 0.85
+    - Malakar_Soul_Scythe 1 0.15
+    - Immortal_Bone_Ring 1 0.20
+    - Ghost_Pumpkin_Lantern_Set 1 0.35
+    - Ghost_Cat_Pet_Token 1 0.12
+    - exp 2600 1.0
+
+# T5. 아스트라리온 드랍 테이블
+Drop_Astrarion_Boss:
+  TotalItems: 5
+  MinItems: 4
+  MaxItems: 8
+  Drops:
+    - Raid_Token_Purified 15-22 1.0
+    - Astrarion_Starlight_Scale 2-5 1.0
+    - Dragon_Heart_Core 1 0.25
+    - Astrarion_Dragonslayer_Sword 1 0.14
+    - Starlight_Greenhouse_Glass 4-8 0.70
+    - Nebula_Starcandy_Recipe 1 0.35
+    - Baby_Starlight_Dragon_Egg 1 0.08
+    - exp 4000 1.0
+
+# T6. 노바-에테리아 최종 월드보스 드랍 테이블
+Drop_Nova_Etheria_Boss:
+  TotalItems: 6
+  MinItems: 5
+  MaxItems: 9
+  Drops:
+    - Raid_Token_Purified 25-40 1.0
+    - Mythic_Ascension_Stone 1-2 1.0
+    - Goddess_Harvest_Blessing_Seed 1 0.65
+    - Etheria_Transcendent_Seal 1 0.16
+    - Etheria_Duality_Chest 1 0.12
+    - Etheria_Celestial_Wings 1 0.06
+    - Goddess_Statue_Trophy 1 0.30
+    - exp 7500 1.0

@@ -1,0 +1,89 @@
+# ==============================================================================
+# RPG + 힐링 서버 통합 레이드 스포너 템플릿 (MythicMobs Spawners)
+# 경로: plugins/MythicMobs/Spawners/IntegratedRaidSpawners.yml
+# 안내: World 및 X/Y/Z 좌표를 서버 레이드 아레나 위치에 맞게 수정 후 /mm reload 하세요.
+# ==============================================================================
+
+Raid_Altar_T1_Sylvanis:
+  MobName: Sylvanis_Corrupted_Spirit
+  World: raid_world
+  X: 100
+  Y: 65
+  Z: 100
+  Radius: 2
+  MaxMobs: 1
+  MobLevel: 1
+  Cooldown: 1800
+  LeashRange: 45
+  Warmup: 10
+  ActivationRange: 32
+
+Raid_Altar_T2_Charybdis:
+  MobName: Charybdis_Abyss_Leviathan
+  World: raid_world
+  X: 250
+  Y: 65
+  Z: 100
+  Radius: 2
+  MaxMobs: 1
+  MobLevel: 1
+  Cooldown: 2400
+  LeashRange: 50
+  Warmup: 10
+  ActivationRange: 36
+
+Raid_Altar_T3_Chronos:
+  MobName: Chronos_Clockwork_Titan
+  World: raid_world
+  X: 400
+  Y: 65
+  Z: 100
+  Radius: 2
+  MaxMobs: 1
+  MobLevel: 1
+  Cooldown: 3000
+  LeashRange: 52
+  Warmup: 10
+  ActivationRange: 38
+
+Raid_Altar_T4_Malakar:
+  MobName: Malakar_Death_King
+  World: raid_world
+  X: 100
+  Y: 65
+  Z: 250
+  Radius: 2
+  MaxMobs: 1
+  MobLevel: 1
+  Cooldown: 3600
+  LeashRange: 55
+  Warmup: 15
+  ActivationRange: 40
+
+Raid_Altar_T5_Astrarion:
+  MobName: Astrarion_Starlight_Dragon
+  World: raid_world
+  X: 250
+  Y: 70
+  Z: 250
+  Radius: 3
+  MaxMobs: 1
+  MobLevel: 1
+  Cooldown: 5400
+  LeashRange: 64
+  Warmup: 15
+  ActivationRange: 48
+
+Raid_Altar_T6_NovaEtheria:
+  MobName: Nova_Etheria_World_Boss
+  World: raid_world
+  X: 400
+  Y: 72
+  Z: 250
+  Radius: 3
+  MaxMobs: 1
+  MobLevel: 1
+  Cooldown: 7200
+  LeashRange: 72
+  Warmup: 20
+  ActivationRange: 56

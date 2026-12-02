@@ -1,0 +1,365 @@
+# ==============================================================================
+# RPG + 힐링 서버 통합 레이드 보상 아이템 (MythicMobs Items)
+# 경로: plugins/MythicMobs/Items/IntegratedRaidItems.yml
+# ==============================================================================
+
+# ---------- 공통 레이드 재화 & 소환 열쇠 ----------
+Raid_Token_Purified:
+  Id: NETHER_STAR
+  Display: '&a[통합 레이드] &f정화의 성흔 주화'
+  Lore:
+    - '&7통합 레이드 보스 토벌 시 획득하는 공용 재화입니다.'
+    - '&7마을 교환소에서 RPG 장비 및 힐링 하우징 가구로 교환하세요.'
+  Options:
+    Glow: true
+
+# ---------- T1. 실바니스 (타락한 세계수 수호정령) ----------
+Sylvanis_Heart_Material:
+  Id: HEART_OF_THE_SEA
+  Display: '&2[T1 재료] &a타락한 세계수의 심장'
+  Lore:
+    - '&7에메랄드 빛과 심연의 포자가 뒤섞인 고대 나무의 핵.'
+    - '&e용도: &f1티어 자연 무기 제작 / 고급 온실 업그레이드'
+  Options:
+    Glow: true
+
+Sylvanis_Thorn_Staff:
+  Id: STICK
+  Display: '&2[T1 무기] &a실바니스의 가시 지팡이'
+  Lore:
+    - '&7세계수 수호정령의 덩굴이 감긴 마법 지팡이.'
+    - '&a공격력 +12 &7| &b치유량/재생 +15%'
+    - '&7우클릭: &f전방에 정화의 가시 파동 발사 (쿨타임 6초)'
+  Attributes:
+    MainHand:
+      ATTACK_DAMAGE: 12
+      MOVEMENT_SPEED: 0.02
+  Skills:
+    - skill{s=Item_Sylvanis_Staff_Cast} @self ~onUse
+  Options:
+    Glow: true
+    Unbreakable: true
+
+Sylvanis_Spirit_Ring:
+  Id: EMERALD
+  Display: '&2[T1 장신구] &a정령왕의 수피 반지'
+  Lore:
+    - '&7보조 슬롯(왼손) 장착 시 재생 및 행운 기운 부여.'
+  Attributes:
+    OffHand:
+      MAX_HEALTH: 4
+      LUCK: 1
+  Options:
+    Glow: true
+
+Golden_Mandragora_Seed:
+  Id: TORCHFLOWER_SEEDS
+  Display: '&e[힐링/농사] &6황금 만드라고라 씨앗'
+  Lore:
+    - '&7실바니스의 정화된 토양에서 자라는 전설 농작물 씨앗.'
+    - '&a농사 숙련도 경험치 대량 획득 & 최고급 회복 요리 재료'
+  Options:
+    Glow: true
+
+WorldTree_Fertilizer:
+  Id: BONE_MEAL
+  Display: '&e[힐링/농사] &a숲의 정령 축복 비료'
+  Lore:
+    - '&7작물 성장 속도를 비약적으로 가속하는 마력 비료.'
+  Options:
+    Glow: true
+
+WorldTree_Bonsai_Trophy:
+  Id: AZALEA
+  Display: '&d[하우징 가구] &a세계수 미니 분재 트로피'
+  Lore:
+    - '&7실바니스 토벌을 기념하는 발광 분재 장식품.'
+    - '&7집/마을에 설치 시 은은한 치유 분위기를 연출합니다.'
+  Options:
+    Glow: true
+
+# ---------- T2. 카리브디스 (심연의 포식 레비아탄) ----------
+Charybdis_Scale_Material:
+  Id: PRISMARINE_SHARD
+  Display: '&3[T2 재료] &b심연의 레비아탄 비늘'
+  Lore:
+    - '&7수압을 견디는 강인한 심해 비늘.'
+  Options:
+    Glow: true
+
+Charybdis_Fang_Dagger:
+  Id: PRISMARINE_CRYSTALS
+  Display: '&3[T2 무기] &b레비아탄의 송곳니 단검'
+  Lore:
+    - '&7빠른 연격과 출혈을 유발하는 심해 단검.'
+    - '&b공격력 +15 &7| &f공격속도 +0.6'
+  Attributes:
+    MainHand:
+      ATTACK_DAMAGE: 15
+      ATTACK_SPEED: 0.6
+  Options:
+    Glow: true
+    Unbreakable: true
+
+Abyss_Flow_Stone:
+  Id: LAPIS_LAZULI
+  Display: '&3[T2 강화석] &b해류의 마력석'
+  Lore:
+    - '&7방어구에 심해 호흡 및 수중 기동 마력을 부여합니다.'
+  Options:
+    Glow: true
+
+Golden_Fishing_Reel:
+  Id: NAUTILUS_SHELL
+  Display: '&e[힐링/낚시] &6황금 심해 낚시 릴'
+  Lore:
+    - '&7왼손 착용 또는 낚싯대 강화 시 희귀 어종 입질 확률 +20%.'
+  Attributes:
+    OffHand:
+      LUCK: 3
+  Options:
+    Glow: true
+
+Abyssal_Pearl_Sashimi:
+  Id: TROPICAL_FISH
+  Display: '&e[힐링/요리] &b심해 진주 횟감'
+  Lore:
+    - '&7요리 제작 시 파티원 전원에게 10분간 재생 & 수중 호흡 부여.'
+  Options:
+    Glow: true
+
+Mini_Leviathan_Aquarium:
+  Id: SEA_LANTERN
+  Display: '&d[하우징 가구] &3미니 레비아탄 수조'
+  Lore:
+    - '&7카리브디스 토벌 기념 발광 수조 장식.'
+  Options:
+    Glow: true
+
+# ---------- T3. 크로노스-IX (태엽장치 심판관) ----------
+Chronos_Overclock_Core:
+  Id: CLOCK
+  Display: '&6[T3 재료] &e오버클럭 태엽 코어'
+  Lore:
+    - '&7영구히 돌아가는 고대 문명의 동력핵.'
+  Options:
+    Glow: true
+
+Chronos_Hand_Greatsword:
+  Id: GOLDEN_SWORD
+  Display: '&6[T3 무기] &e크로노스의 시계바늘 대검'
+  Lore:
+    - '&7시간의 무게로 적을 베어내는 대형 황금 대검.'
+    - '&e공격력 +20 &7| &f방어력 +4'
+  Attributes:
+    MainHand:
+      ATTACK_DAMAGE: 20
+      ARMOR: 4
+      ATTACK_SPEED: -0.2
+  Options:
+    Glow: true
+    Unbreakable: true
+
+Chronos_Hourglass_Relic:
+  Id: HONEYCOMB
+  Display: '&6[T3 유물] &e시간의 모래시계'
+  Lore:
+    - '&7보조 슬롯 장착 시 이동속도 및 체력 증가.'
+  Attributes:
+    OffHand:
+      MOVEMENT_SPEED: 0.03
+      MAX_HEALTH: 6
+  Options:
+    Glow: true
+
+Auto_Harvest_Scarecrow_BP:
+  Id: CARVED_PUMPKIN
+  Display: '&e[힐링/농사] &6자동 수확 태엽 허수아비 설계도'
+  Lore:
+    - '&7농장 설치 시 반경 7블록 작물 자동 수확 기능 해금용 아이템.'
+  Options:
+    Glow: true
+
+Eternal_Music_Box:
+  Id: JUKEBOX
+  Display: '&d[하우징 가구] &e영원히 울리는 황금 오르골'
+  Lore:
+    - '&7크로노스-IX 토벌 기념 음향 하우징 가구.'
+  Options:
+    Glow: true
+
+# ---------- T4. 말라카르 (영원한 밤의 죽음의 왕) ----------
+Malakar_Broken_Crown:
+  Id: WITHER_SKELETON_SKULL
+  Display: '&5[T4 재료] &d죽음의 왕의 부서진 왕관'
+  Lore:
+    - '&7신화 등급 투구 제작에 필수적인 왕관 파편.'
+  Options:
+    Glow: true
+
+Malakar_Soul_Scythe:
+  Id: NETHERITE_HOE
+  Display: '&5[T4 무기] &d말라카르의 영혼 수확 낫'
+  Lore:
+    - '&7적의 생명력을 베어 흡혈하는 암흑의 대낫.'
+    - '&d공격력 +24 &7| &c공격 적중 시 흡혈'
+  Attributes:
+    MainHand:
+      ATTACK_DAMAGE: 24
+      MOVEMENT_SPEED: 0.02
+  Skills:
+    - heal{a=2} @self ~onAttack
+  Options:
+    Glow: true
+    Unbreakable: true
+
+Immortal_Bone_Ring:
+  Id: BONE
+  Display: '&5[T4 장신구] &d불멸자의 뼈 반지'
+  Lore:
+    - '&7최대 체력 +8 및 방어력 +3.'
+  Attributes:
+    OffHand:
+      MAX_HEALTH: 8
+      ARMOR: 3
+  Options:
+    Glow: true
+
+Ghost_Pumpkin_Lantern_Set:
+  Id: SOUL_LANTERN
+  Display: '&d[하우징 가구] &5유령 영혼불 랜턴 세트'
+  Lore:
+    - '&7고딕/할로윈 테마 하우징용 영롱한 푸른 랜턴.'
+  Options:
+    Glow: true
+
+Immortal_Soul_Tea_Leaf:
+  Id: FERN
+  Display: '&e[힐링/요리] &b불로초 영혼차 찻잎'
+  Lore:
+    - '&7최고급 힐링 티 제작 재료 (피로도 회복 & 행운 버프).'
+  Options:
+    Glow: true
+
+Ghost_Cat_Pet_Token:
+  Id: AMETHYST_SHARD
+  Display: '&d[코스메틱/펫] &5망령 고양이 펫 소환권'
+  Lore:
+    - '&7귀여운 반투명 망령 고양이를 데리고 다닐 수 있는 펫 해금권.'
+  Options:
+    Glow: true
+
+# ---------- T5. 아스트라리온 (별빛과 잿빛의 고룡) ----------
+Astrarion_Starlight_Scale:
+  Id: PHANTOM_MEMBRANE
+  Display: '&b[T5 재료] &f고룡의 별빛 비늘'
+  Lore:
+    - '&7성운의 빛과 용의 기운이 깃든 최상위 방어구 제작 재료.'
+  Options:
+    Glow: true
+
+Astrarion_Dragonslayer_Sword:
+  Id: NETHERITE_SWORD
+  Display: '&b[T5 무기] &f아스트라리온 성운 대검'
+  Lore:
+    - '&7별빛과 잿빛 화염을 동시에 두른 용살자의 검.'
+    - '&b공격력 +30 &7| &e치명타 & 별빛 폭발'
+  Attributes:
+    MainHand:
+      ATTACK_DAMAGE: 30
+      MAX_HEALTH: 4
+  Options:
+    Glow: true
+    Unbreakable: true
+
+Dragon_Heart_Core:
+  Id: DRAGON_BREATH
+  Display: '&b[T5 유물] &f고룡의 심장 코어'
+  Lore:
+    - '&7보조 슬롯 장착 시 공격력 +4, 최대 체력 +10.'
+  Attributes:
+    OffHand:
+      ATTACK_DAMAGE: 4
+      MAX_HEALTH: 10
+  Options:
+    Glow: true
+
+Baby_Starlight_Dragon_Egg:
+  Id: DRAGON_EGG
+  Display: '&d[탈것/펫] &b아스트라리온 아기 용 알'
+  Lore:
+    - '&7별빛을 흩뿌리며 따라다니는 아기 고룡 펫/탈것 해금 아이템.'
+  Options:
+    Glow: true
+
+Starlight_Greenhouse_Glass:
+  Id: TINTED_GLASS
+  Display: '&d[하우징/건축] &b별빛 온실 천장 유리'
+  Lore:
+    - '&7밤하늘의 은하수가 반짝이는 프리미엄 온실 건축 자재.'
+  Options:
+    Glow: true
+
+Nebula_Starcandy_Recipe:
+  Id: SUGAR
+  Display: '&e[힐링/요리] &d성운 별사탕 비법 레시피'
+  Lore:
+    - '&7사용 시 파티 전원 생활 숙련도 및 경험치 +25% 요리 해금.'
+  Options:
+    Glow: true
+
+# ---------- T6. 노바-에테리아 (공허와 생명의 여신) ----------
+Etheria_Transcendent_Seal:
+  Id: END_CRYSTAL
+  Display: '&d[T6 신화 장신구] &e에테리아의 초월 인장'
+  Lore:
+    - '&7공허와 생명이 완벽히 조화된 최종 엔드게임 성물.'
+    - '&a최대 체력 +14 &7| &e공격력 +6 &7| &b행운 +5'
+  Attributes:
+    OffHand:
+      MAX_HEALTH: 14
+      ATTACK_DAMAGE: 6
+      LUCK: 5
+  Options:
+    Glow: true
+
+Etheria_Duality_Chest:
+  Id: SHULKER_BOX
+  Display: '&d[T6 신화 상자] &e창세와 공허의 성물 선택 상자'
+  Lore:
+    - '&7신화 등급 성검 / 지팡이 / 대낫 중 1종으로 교환하는 최종 보상.'
+  Options:
+    Glow: true
+
+Mythic_Ascension_Stone:
+  Id: NETHERITE_UPGRADE_SMITHING_TEMPLATE
+  Display: '&d[T6 강화] &e신화 승급석'
+  Lore:
+    - '&7기존 전설 장비를 신화 등급으로 승급시키는 초월석.'
+  Options:
+    Glow: true
+
+Goddess_Harvest_Blessing_Seed:
+  Id: GOLDEN_APPLE
+  Display: '&e[전서버 힐링 버프] &a생명의 여신 축복 씨앗'
+  Lore:
+    - '&7제단에서 사용 시 30분간 서버 전체 농사/낚시/채집 2배 버프 발동!'
+  Options:
+    Glow: true
+
+Etheria_Celestial_Wings:
+  Id: ELYTRA
+  Display: '&d[치장/날개] &e에테리아 6익 천체 날개'
+  Lore:
+    - '&7빛과 공허가 교차하는 초월적 코스메틱 날개.'
+  Options:
+    Glow: true
+    Unbreakable: true
+
+Goddess_Statue_Trophy:
+  Id: BEACON
+  Display: '&d[하우징 명예 트로피] &e노바-에테리아 여신상'
+  Lore:
+    - '&7최종 통합 레이드 정복자의 마을/하우징에 세우는 거대 기념상.'
+  Options:
+    Glow: true
